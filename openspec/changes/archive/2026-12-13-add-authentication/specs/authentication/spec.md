@@ -1,0 +1,106 @@
+# Spec Delta
+
+## Purpose
+
+Permet à une personne de créer un compte Mondai, de se connecter et de se déconnecter avec une adresse e-mail et un mot de passe, et réserve certaines pages aux utilisateurs connectés.
+
+## ADDED Requirements
+
+### Requirement: Inscription
+L'application SHALL permettre à un visiteur de créer un compte depuis `/sign_up` en fournissant une adresse e-mail, un mot de passe et sa confirmation. Après une création réussie, l'utilisateur MUST être connecté automatiquement et redirigé vers `/space`.
+
+#### Scenario: Affichage du formulaire
+- **WHEN** un visiteur demande `GET /sign_up`
+- **THEN** l'application répond avec le statut 200 et un formulaire d'inscription en français
+
+#### Scenario: Inscription réussie
+- **WHEN** un visiteur soumet `POST /sign_up` avec une adresse e-mail valide non utilisée, un mot de passe d'au moins 12 caractères et une confirmation identique
+- **THEN** un compte est créé, une session est ouverte pour ce compte et l'application redirige vers `/space`
+
+#### Scenario: Données invalides
+- **WHEN** un visiteur soumet `POST /sign_up` avec une adresse e-mail mal formée, un mot de passe trop court ou une confirmation différente
+- **THEN** aucun compte n'est créé, le formulaire est réaffiché avec le statut 422 et des messages d'erreur en français
+
+### Requirement: Unicité de l'adresse e-mail
+L'application SHALL refuser l'inscription d'une adresse e-mail déjà associée à un compte, sans tenir compte de la casse ni des espaces autour de l'adresse, et SHALL l'indiquer explicitement à l'utilisateur.
+
+#### Scenario: Adresse déjà utilisée
+- **WHEN** un visiteur soumet `POST /sign_up` avec une adresse e-mail déjà associée à un compte
+- **THEN** aucun compte n'est créé, le formulaire est réaffiché avec le statut 422 et un message en français indiquant que cette adresse est déjà prise
+
+#### Scenario: Casse et espaces ignorés
+- **WHEN** un visiteur soumet `POST /sign_up` avec l'adresse « Alice@Example.com » alors que le compte « alice@example.com » existe
+- **THEN** l'application refuse l'inscription comme adresse déjà prise
+
+### Requirement: Mot de passe protégé
+L'application SHALL exiger un mot de passe d'au moins 12 caractères et MUST ne jamais stocker ni afficher le mot de passe en clair.
+
+#### Scenario: Mot de passe trop court
+- **WHEN** un visiteur soumet `POST /sign_up` avec un mot de passe de moins de 12 caractères
+- **THEN** l'inscription est refusée avec un message d'erreur en français indiquant la longueur minimale
+
+#### Scenario: Stockage
+- **WHEN** un compte est créé
+- **THEN** la base de données ne contient qu'une empreinte irréversible du mot de passe, jamais le mot de passe lui-même
+
+### Requirement: Connexion
+L'application SHALL permettre à un utilisateur de se connecter depuis `/session/new` avec son adresse e-mail et son mot de passe. Après une connexion réussie, l'utilisateur MUST être redirigé vers `/space`.
+
+#### Scenario: Affichage du formulaire
+- **WHEN** un visiteur demande `GET /session/new`
+- **THEN** l'application répond avec le statut 200 et un formulaire de connexion en français
+
+#### Scenario: Connexion réussie
+- **WHEN** un visiteur soumet `POST /session` avec l'adresse e-mail et le mot de passe d'un compte existant
+- **THEN** une session est ouverte et l'application redirige vers `/space`
+
+#### Scenario: Identifiants incorrects
+- **WHEN** un visiteur soumet `POST /session` avec un mot de passe erroné ou une adresse inconnue
+- **THEN** aucune session n'est ouverte, l'application redirige vers le formulaire de connexion avec un message en français indiquant que l'adresse ou le mot de passe est incorrect, sans préciser lequel des deux
+
+### Requirement: Déconnexion
+L'application SHALL permettre à un utilisateur connecté de se déconnecter par `DELETE /session`. La session MUST être détruite et l'utilisateur redirigé vers `/`.
+
+#### Scenario: Déconnexion
+- **WHEN** un utilisateur connecté envoie `DELETE /session`
+- **THEN** sa session est supprimée et l'application redirige vers `/`
+
+#### Scenario: Accès après déconnexion
+- **WHEN** un utilisateur déconnecté demande `/space`
+- **THEN** l'application le redirige vers `/session/new`
+
+### Requirement: Page privée réservée aux connectés
+L'application SHALL servir `/space` uniquement aux utilisateurs connectés. Un visiteur non connecté MUST être redirigé vers le formulaire de connexion, puis ramené sur la page demandée après s'être connecté.
+
+#### Scenario: Utilisateur connecté
+- **WHEN** un utilisateur connecté demande `/space`
+- **THEN** l'application répond avec le statut 200 et une page en français affichant son adresse e-mail et un moyen de se déconnecter
+
+#### Scenario: Visiteur non connecté
+- **WHEN** un visiteur non connecté demande `/space`
+- **THEN** l'application le redirige vers `/session/new` sans afficher le contenu de la page
+
+### Requirement: Session persistante
+L'application SHALL conserver l'utilisateur connecté d'une visite à l'autre grâce à un cookie de session signé, non lisible par le JavaScript de la page.
+
+#### Scenario: Retour sur le site
+- **WHEN** un utilisateur connecté revient sur le site avec son cookie de session
+- **THEN** il reste connecté sans ressaisir ses identifiants
+
+### Requirement: Limitation des tentatives
+L'application SHALL limiter le nombre de tentatives de connexion et d'inscription provenant d'une même origine sur une courte période.
+
+#### Scenario: Trop de tentatives de connexion
+- **WHEN** une même origine envoie plus de 10 requêtes `POST /session` en 3 minutes
+- **THEN** l'application refuse les requêtes suivantes en redirigeant vers le formulaire de connexion avec un message en français invitant à réessayer plus tard
+
+#### Scenario: Trop de tentatives d'inscription
+- **WHEN** une même origine envoie plus de 10 requêtes `POST /sign_up` en 3 minutes
+- **THEN** l'application refuse les requêtes suivantes en redirigeant vers le formulaire d'inscription avec un message en français invitant à réessayer plus tard
+
+### Requirement: URLs en anglais, interface en français
+Les URLs d'authentification SHALL être en anglais et suivre les conventions des routes Rails (`/sign_up`, `/session`, `/space`). Tout texte affiché par ces pages, y compris les messages d'erreur et d'information, MUST être en français.
+
+#### Scenario: Messages en français
+- **WHEN** une erreur de validation ou un message d'information est affiché sur une page d'authentification
+- **THEN** son texte est en français et provient des fichiers de traduction

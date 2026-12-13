@@ -3,4 +3,9 @@
 <main class="home">
   <h1 class="home__title"><%= t(".title") %></h1>
   <p class="home__tagline"><%= t(".tagline") %></p>
+
+  <nav class="home__actions" aria-label="<%= t(".account_navigation") %>">
+    <%= link_to t(".sign_in"), new_session_path, class: "button" %>
+    <%= link_to t(".sign_up"), sign_up_path, class: "button button--secondary" %>
+  </nav>
 </main>

@@ -6,3 +6,41 @@ fr:
     home:
       title: "Mondai"
       tagline: "Bienvenue sur Mondai."
+      account_navigation: "Compte"
+      sign_in: "Se connecter"
+      sign_up: "S'inscrire"
+  sessions:
+    rate_limited: "Trop de tentatives. Réessayez plus tard."
+    invalid_credentials: "Adresse e-mail ou mot de passe incorrect."
+    new:
+      title: "Connexion"
+      email_address: "Adresse e-mail"
+      password: "Mot de passe"
+      submit: "Se connecter"
+      no_account: "Pas encore de compte ?"
+      sign_up: "S'inscrire"
+  sign_ups:
+    rate_limited: "Trop de tentatives. Réessayez plus tard."
+    show:
+      title: "Inscription"
+      password_hint: "12 caractères minimum."
+      submit: "Créer mon compte"
+      already_registered: "Déjà inscrit ?"
+      sign_in: "Se connecter"
+  spaces:
+    show:
+      title: "Mon espace"
+      signed_in_as: "Connecté en tant que %{email_address}."
+      sign_out: "Se déconnecter"
+  activerecord:
+    attributes:
+      user:
+        email_address: "Adresse e-mail"
+        password: "Mot de passe"
+        password_confirmation: "Confirmation du mot de passe"
+    errors:
+      models:
+        user:
+          attributes:
+            email_address:
+              taken: "est déjà utilisée"

@@ -1,11 +1,12 @@
 # Mondai
 
-Application web Ruby on Rails, en français.
+Application web Ruby on Rails, en français, avec création de compte, connexion et déconnexion. Le comportement détaillé est décrit dans `openspec/specs/`.
 
 ## Pile technique
 
 - Ruby 3.4.13 (voir `.ruby-version`), Rails 8.1.4.1
 - SQLite pour la base de données, le cache, la file de tâches et Action Cable (Solid Cache, Solid Queue, Solid Cable)
+- Authentification native de Rails 8 (`has_secure_password` avec bcrypt, sessions enregistrées en base)
 - Hotwire (Turbo, Stimulus) avec Importmap : pas de build JavaScript
 - CSS natif servi par Propshaft (`app/assets/stylesheets/`) : pas de préprocesseur ni de framework CSS
 - Tests avec Minitest ; tests système avec Capybara et Chrome headless
@@ -54,7 +55,7 @@ Sur GitHub, `.github/workflows/ci.yml` exécute les mêmes contrôles sur chaque
 
 ## Déploiement
 
-Mondai se déploie avec [Kamal](https://kamal-deploy.org) sur un serveur unique (`mondai`, `192.168.1.32`, utilisateur SSH `root`). Les bases SQLite de production et les fichiers téléversés sont dans `/rails/storage`, monté sur le volume Docker `mondai_storage` : ils survivent aux redéploiements. SQLite limite le déploiement à un seul serveur.
+Mondai se déploie avec [Kamal](https://kamal-deploy.org) sur un serveur unique (`mondai`, `192.168.1.32`, utilisateur SSH `root`). Les bases SQLite de production et les fichiers téléversés sont dans `/rails/storage`, monté sur le volume Docker `mondai_storage` : ils survivent aux redéploiements. SQLite limite le déploiement à un seul serveur. Les migrations s'appliquent au démarrage du conteneur (`bin/rails db:prepare`) : les tables `users` et `sessions` sont créées au prochain déploiement. Les comptes sont stockés dans la base SQLite du volume `mondai_storage`.
 
 ```
 Navigateur --https--> Nginx Proxy Manager --http:80--> kamal-proxy --> Rails
