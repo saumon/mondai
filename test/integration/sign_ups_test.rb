@@ -4,8 +4,8 @@ require "test_helper"
 class SignUpsTest < ActionDispatch::IntegrationTest
   PASSWORD = "a-long-enough-password"
 
-  def sign_up(email_address: "new@example.com", password: PASSWORD, password_confirmation: PASSWORD)
-    post sign_up_path, params: { user: { email_address:, password:, password_confirmation: } }
+  def sign_up(pseudo: "newbie", email_address: "new@example.com", password: PASSWORD, password_confirmation: PASSWORD)
+    post sign_up_path, params: { user: { pseudo:, email_address:, password:, password_confirmation: } }
   end
 
   test "the sign-up form is shown in French" do
@@ -15,6 +15,8 @@ class SignUpsTest < ActionDispatch::IntegrationTest
     assert_select "html[lang=fr]"
     assert_select "h1", "Inscription"
     assert_select "form[action=?]", sign_up_path
+    assert_select "label", "Pseudo"
+    assert_select "input[name=?]", "user[pseudo]"
   end
 
   test "a valid sign-up creates the account, signs in and goes to the space" do
@@ -24,6 +26,7 @@ class SignUpsTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to space_path
     assert_equal "new@example.com", User.last.email_address
+    assert_equal "newbie", User.last.pseudo
     follow_redirect!
     assert_response :ok
   end
@@ -59,6 +62,73 @@ class SignUpsTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
     assert_select ".form__errors li", "Adresse e-mail est déjà utilisée"
+  end
+
+  test "a missing pseudo creates nothing and is reported in French" do
+    assert_no_difference "User.count" do
+      sign_up(pseudo: "")
+    end
+
+    assert_response :unprocessable_entity
+    assert_select ".form__errors li", "Pseudo doit être rempli(e)"
+  end
+
+  test "a pseudo too short or too long creates nothing" do
+    [ "ab", "a" * 21 ].each do |pseudo|
+      assert_no_difference "User.count" do
+        sign_up(pseudo:)
+      end
+
+      assert_response :unprocessable_entity
+      assert_select ".form__errors li", /\APseudo est (trop court|trop long)/
+    end
+  end
+
+  test "a pseudo with an accent, a space or another character creates nothing" do
+    [ "Élodie", "two words", "name!" ].each do |pseudo|
+      assert_no_difference "User.count" do
+        sign_up(pseudo:)
+      end
+
+      assert_response :unprocessable_entity
+      assert_select ".form__errors li", "Pseudo ne peut contenir que des lettres sans accent, des chiffres, _ et -"
+    end
+  end
+
+  test "spaces around the pseudo are removed" do
+    sign_up(pseudo: "  alice_01  ")
+
+    assert_redirected_to space_path
+    assert_equal "alice_01", User.find_by!(email_address: "new@example.com").pseudo
+  end
+
+  test "a pseudo already used is reported explicitly" do
+    assert_no_difference "User.count" do
+      sign_up(pseudo: users(:one).pseudo)
+    end
+
+    assert_response :unprocessable_entity
+    assert_select ".form__errors li", "Pseudo est déjà pris"
+  end
+
+  test "the pseudo uniqueness check ignores case" do
+    assert_no_difference "User.count" do
+      sign_up(pseudo: "alice")
+    end
+
+    assert_response :unprocessable_entity
+    assert_select ".form__errors li", "Pseudo est déjà pris"
+  end
+
+  test "two sign-ups with different emails but the same pseudo: only the first succeeds" do
+    sign_up(pseudo: "twin", email_address: "first@example.com")
+    assert_redirected_to space_path
+
+    assert_no_difference "User.count" do
+      sign_up(pseudo: "twin", email_address: "second@example.com")
+    end
+
+    assert_response :unprocessable_entity
   end
 
   test "a too short password message gives the minimum length in French" do

@@ -11,7 +11,8 @@ class SpacesTest < ActionDispatch::IntegrationTest
     assert_response :ok
     assert_select "html[lang=fr]"
     assert_select "h1", "Mon espace"
-    assert_select "p", /#{Regexp.escape(user.email_address)}/
+    assert_select "p", "Connecté en tant que Alice."
+    assert_no_match(/#{Regexp.escape(user.email_address)}/, response.body)
     assert_select "form[action=?] button", session_path, "Se déconnecter"
   end
 

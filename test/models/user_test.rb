@@ -5,7 +5,7 @@ class UserTest < ActiveSupport::TestCase
   PASSWORD = "a-long-enough-password"
 
   def build_user(**attributes)
-    User.new({ email_address: "new@example.com", password: PASSWORD, password_confirmation: PASSWORD }.merge(attributes))
+    User.new({ email_address: "new@example.com", pseudo: "newbie", password: PASSWORD, password_confirmation: PASSWORD }.merge(attributes))
   end
 
   test "downcases and strips email_address" do
@@ -29,6 +29,64 @@ class UserTest < ActiveSupport::TestCase
 
     assert_not user.valid?
     assert_includes user.errors[:email_address], "est déjà utilisée"
+  end
+
+  test "a pseudo is required" do
+    user = build_user(pseudo: "")
+
+    assert_not user.valid?
+    assert_includes user.errors[:pseudo], "doit être rempli(e)"
+  end
+
+  test "a pseudo of 3 to 20 characters is accepted" do
+    assert build_user(pseudo: "abc").valid?
+    assert build_user(pseudo: "a" * 20).valid?
+  end
+
+  test "a pseudo shorter than 3 or longer than 20 characters is refused" do
+    assert_not build_user(pseudo: "ab").valid?
+    assert_not build_user(pseudo: "a" * 21).valid?
+  end
+
+  test "a pseudo with a space, an accent or another character is refused" do
+    [ "two words", "Élodie", "name!", "a.b.c", "abc\ndef" ].each do |pseudo|
+      user = build_user(pseudo:)
+
+      assert_not user.valid?, "#{pseudo.inspect} should be refused"
+      assert_includes user.errors[:pseudo], "ne peut contenir que des lettres sans accent, des chiffres, _ et -"
+    end
+  end
+
+  test "letters, digits, underscore and hyphen are accepted in a pseudo" do
+    assert build_user(pseudo: "Ab_c-12").valid?
+  end
+
+  test "spaces around a pseudo are removed" do
+    user = build_user(pseudo: " alice_01 ")
+
+    assert user.valid?
+    assert_equal "alice_01", user.pseudo
+  end
+
+  test "a pseudo already used is refused" do
+    user = build_user(pseudo: users(:two).pseudo)
+
+    assert_not user.valid?
+    assert_includes user.errors[:pseudo], "est déjà pris"
+  end
+
+  test "pseudo uniqueness ignores case but keeps the original case" do
+    user = build_user(pseudo: "ALICE")
+
+    assert_not user.valid?
+    assert_includes user.errors[:pseudo], "est déjà pris"
+    assert_equal "Alice", users(:one).pseudo
+  end
+
+  test "the database refuses two pseudos that differ only by case" do
+    user = build_user(pseudo: "alice")
+
+    assert_raises(ActiveRecord::RecordNotUnique) { user.save!(validate: false) }
   end
 
   test "a malformed email address is refused" do

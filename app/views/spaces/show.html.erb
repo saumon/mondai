@@ -2,6 +2,6 @@
 
 <main class="space">
   <h1 class="space__title"><%= t(".title") %></h1>
-  <p class="space__welcome"><%= t(".signed_in_as", email_address: @user.email_address) %></p>
+  <p class="space__welcome"><%= t(".signed_in_as", pseudo: @user.pseudo) %></p>
   <%= button_to t(".sign_out"), session_path, method: :delete, class: "button" %>
 </main>

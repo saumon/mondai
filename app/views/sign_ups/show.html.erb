@@ -13,8 +13,14 @@
     <% end %>
 
     <div class="form__field">
+      <%= form.label :pseudo %>
+      <%= form.text_field :pseudo, required: true, autofocus: true, autocomplete: "nickname", minlength: 3, maxlength: 20 %>
+      <small class="form__hint"><%= t(".pseudo_hint") %></small>
+    </div>
+
+    <div class="form__field">
       <%= form.label :email_address %>
-      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email" %>
+      <%= form.email_field :email_address, required: true, autocomplete: "email" %>
     </div>
 
     <div class="form__field">

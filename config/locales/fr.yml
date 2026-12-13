@@ -23,6 +23,7 @@ fr:
     rate_limited: "Trop de tentatives. Réessayez plus tard."
     show:
       title: "Inscription"
+      pseudo_hint: "3 à 20 caractères : lettres sans accent, chiffres, _ et -."
       password_hint: "12 caractères minimum."
       submit: "Créer mon compte"
       already_registered: "Déjà inscrit ?"
@@ -30,12 +31,13 @@ fr:
   spaces:
     show:
       title: "Mon espace"
-      signed_in_as: "Connecté en tant que %{email_address}."
+      signed_in_as: "Connecté en tant que %{pseudo}."
       sign_out: "Se déconnecter"
   activerecord:
     attributes:
       user:
         email_address: "Adresse e-mail"
+        pseudo: "Pseudo"
         password: "Mot de passe"
         password_confirmation: "Confirmation du mot de passe"
     errors:
@@ -44,3 +46,6 @@ fr:
           attributes:
             email_address:
               taken: "est déjà utilisée"
+            pseudo:
+              taken: "est déjà pris"
+              invalid: "ne peut contenir que des lettres sans accent, des chiffres, _ et -"

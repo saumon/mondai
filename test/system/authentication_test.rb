@@ -20,12 +20,13 @@ class AuthenticationTest < ApplicationSystemTestCase
 
     assert_selector "h1", text: "Inscription"
     assert_current_path sign_up_path
+    fill_in "Pseudo", with: "alice_01"
     fill_in "Adresse e-mail", with: "alice@example.com"
     fill_in "Mot de passe", with: PASSWORD
     fill_in "Confirmation du mot de passe", with: PASSWORD
     click_on "Créer mon compte"
 
-    assert_text "Connecté en tant que alice@example.com."
+    assert_text "Connecté en tant que alice_01."
     assert_current_path space_path
 
     click_on "Se déconnecter"

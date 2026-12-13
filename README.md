@@ -55,7 +55,7 @@ Sur GitHub, `.github/workflows/ci.yml` exécute les mêmes contrôles sur chaque
 
 ## Déploiement
 
-Mondai se déploie avec [Kamal](https://kamal-deploy.org) sur un serveur unique (`mondai`, `192.168.1.32`, utilisateur SSH `root`). Les bases SQLite de production et les fichiers téléversés sont dans `/rails/storage`, monté sur le volume Docker `mondai_storage` : ils survivent aux redéploiements. SQLite limite le déploiement à un seul serveur. Les migrations s'appliquent au démarrage du conteneur (`bin/rails db:prepare`) : les tables `users` et `sessions` sont créées au prochain déploiement. Les comptes sont stockés dans la base SQLite du volume `mondai_storage`.
+Mondai se déploie avec [Kamal](https://kamal-deploy.org) sur un serveur unique (`mondai`, `192.168.1.32`, utilisateur SSH `root`). Les bases SQLite de production et les fichiers téléversés sont dans `/rails/storage`, monté sur le volume Docker `mondai_storage` : ils survivent aux redéploiements. SQLite limite le déploiement à un seul serveur. Les migrations s'appliquent au démarrage du conteneur (`bin/rails db:prepare`). Les comptes sont stockés dans la base SQLite du volume `mondai_storage`. La migration `AddPseudoToUsers` supprime tous les comptes et toutes les sessions existants, car le pseudo est obligatoire et aucun compte réel n'existait : le prochain déploiement les efface en production.
 
 ```
 Navigateur --https--> Nginx Proxy Manager --http:80--> kamal-proxy --> Rails
