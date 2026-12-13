@@ -1,6 +1,3 @@
-# TODO before the first deploy: replace the placeholder server IP (192.168.0.1),
-# the registry, and set the proxy host. See README.md, section "Déploiement".
-
 # Name of your application. Used to uniquely configure containers.
 service: mondai
 
@@ -10,22 +7,19 @@ image: mondai
 # Deploy to these servers.
 servers:
   web:
-    - 192.168.0.1
+    - 192.168.1.32
   # job:
   #   hosts:
-  #     - 192.168.0.1
+  #     - 192.168.1.32
   #   cmd: bin/jobs
 
-# Enable SSL auto certification via Let's Encrypt and allow for multiple apps on a single web server.
-# If used with Cloudflare, set encryption mode in SSL/TLS setting to "Full" to enable CF-to-app encryption.
-#
-# Using an SSL proxy like this requires turning on config.assume_ssl and config.force_ssl in production.rb!
-#
-# Don't use this when deploying to multiple web servers (then you have to terminate SSL at your load balancer).
-#
-# proxy:
-#   ssl: true
-#   host: app.example.com
+# TLS is terminated upstream by Nginx Proxy Manager (https://mondai.saumon.cc), which forwards
+# plain HTTP to port 80 of this server. kamal-proxy therefore does not request a certificate
+# (ssl: false) and only routes requests addressed to this host.
+# Rails must stay in sync: config.assume_ssl and config.force_ssl in production.rb.
+proxy:
+  ssl: false
+  host: mondai.saumon.cc
 
 # Where you keep your container images.
 registry:

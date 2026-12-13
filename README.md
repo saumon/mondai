@@ -9,7 +9,7 @@ Application web Ruby on Rails, en français.
 - Hotwire (Turbo, Stimulus) avec Importmap : pas de build JavaScript
 - CSS natif servi par Propshaft (`app/assets/stylesheets/`) : pas de préprocesseur ni de framework CSS
 - Tests avec Minitest ; tests système avec Capybara et Chrome headless
-- Déploiement avec Docker et Kamal sur un VPS
+- Déploiement avec Docker et Kamal sur un serveur unique
 
 ## Prérequis
 
@@ -54,20 +54,26 @@ Sur GitHub, `.github/workflows/ci.yml` exécute les mêmes contrôles sur chaque
 
 ## Déploiement
 
-Mondai se déploie avec [Kamal](https://kamal-deploy.org) sur un serveur unique. Les bases SQLite de production et les fichiers téléversés sont dans `/rails/storage`, monté sur le volume Docker `mondai_storage` : ils survivent aux redéploiements. SQLite limite le déploiement à un seul serveur.
+Mondai se déploie avec [Kamal](https://kamal-deploy.org) sur un serveur unique (`mondai`, `192.168.1.32`, utilisateur SSH `root`). Les bases SQLite de production et les fichiers téléversés sont dans `/rails/storage`, monté sur le volume Docker `mondai_storage` : ils survivent aux redéploiements. SQLite limite le déploiement à un seul serveur.
 
-Avant le premier déploiement, complétez `config/deploy.yml` :
-
-1. `servers.web` : l'adresse IP du VPS (à la place de `192.168.0.1`)
-2. `registry` : le registre d'images (Docker Hub, GHCR…) et ses identifiants, référencés dans `.kamal/secrets`
-3. `proxy` : décommentez la section et renseignez le domaine pour obtenir un certificat Let's Encrypt, puis activez `config.assume_ssl` et `config.force_ssl` dans `config/environments/production.rb`
-
-Les secrets ne sont jamais écrits dans le dépôt : `.kamal/secrets` ne contient que des références (par exemple, `RAILS_MASTER_KEY` est lu dans `config/master.key`, ignoré par git). Conservez `config/master.key` en lieu sûr : sans elle, les credentials chiffrés sont illisibles.
-
-```sh
-bin/kamal setup     # première installation sur le serveur
-bin/kamal deploy    # déploiements suivants
 ```
+Navigateur --https--> Nginx Proxy Manager --http:80--> kamal-proxy --> Rails
+            mondai.saumon.cc   (TLS, redirection)      (host: mondai.saumon.cc)
+```
+
+Nginx Proxy Manager termine le TLS pour `https://mondai.saumon.cc` et transmet en HTTP au port 80 du serveur. Kamal ne gère donc aucun certificat (`proxy.ssl: false`) et ne répond que pour le nom `mondai.saumon.cc` : un accès par l'adresse IP n'atteint pas l'application. En contrepartie, Rails est configuré avec `assume_ssl` et `force_ssl` (`config/environments/production.rb`), `/up` étant exclu de la redirection. L'image est publiée dans le registre local de Kamal (`localhost:5555`, via tunnel SSH) : aucun compte de registre n'est nécessaire.
+
+Les secrets ne sont jamais écrits dans le dépôt : `.kamal/secrets` ne contient que des références (`RAILS_MASTER_KEY` est lu dans `config/master.key`, ignoré par git). Conservez `config/master.key` en lieu sûr : sans elle, les credentials chiffrés sont illisibles.
+
+### Première installation (une seule fois)
+
+1. Autorisez votre clé SSH sur `root@192.168.1.32` et vérifiez : `ssh root@192.168.1.32 true`.
+2. Committez la configuration, puis installez Docker et le proxy sur le serveur : `bin/kamal setup` (déploie aussi la version courante).
+3. Vérifiez `https://mondai.saumon.cc/up`.
+
+### Déploiements suivants
+
+Lancez `bin/ci`, committez, puis `/saumon-deploy` dans Claude Code. Le skill contrôle l'état local, montre les commits qui partent, demande confirmation, exécute `bin/kamal deploy` et vérifie `https://mondai.saumon.cc/up`. Sans le skill : `bin/kamal deploy`.
 
 Pour vérifier l'image en local :
 
