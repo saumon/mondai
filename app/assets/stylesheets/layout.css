@@ -395,6 +395,17 @@
   }
 }
 
+/* A short page stays tall enough to show both ideograms of its watermark. */
+.page:has(> .watermark) {
+  --watermark-size: clamp(12rem, 28vw, 25rem);
+
+  min-block-size: calc(1rem + 2 * var(--watermark-size));
+
+  @media (max-width: 45rem) {
+    min-block-size: auto;
+  }
+}
+
 .page__lead {
   max-inline-size: 46ch;
   margin: 0.875rem 0 0;
@@ -458,7 +469,7 @@
   top: 1rem;
   right: 0;
   z-index: -1;
-  font-size: clamp(12rem, 28vw, 25rem);
+  font-size: var(--watermark-size);
   line-height: 1;
   white-space: nowrap;
   color: var(--seal-pale);
