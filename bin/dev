@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+# Listen on all network interfaces so the app is reachable from other machines
+# on the local network (e.g. http://192.168.1.23:3000). Rails only binds to
+# localhost by default in development.
+# To restrict it to this machine: bin/dev -b 127.0.0.1
+args = ARGV.dup
+args.unshift("--binding", "0.0.0.0") unless args.any? { |arg| arg.start_with?("-b", "--binding") }
+
+exec "./bin/rails", "server", *args

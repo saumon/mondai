@@ -1,0 +1,18 @@
+.home {
+  display: grid;
+  place-content: center;
+  min-block-size: 100dvh;
+  padding: 2rem;
+  text-align: center;
+
+  .home__title {
+    margin: 0;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .home__tagline {
+    margin: 0.5rem 0 0;
+    color: var(--color-muted);
+  }
+}

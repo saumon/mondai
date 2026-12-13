@@ -1,0 +1,8 @@
+# Application texts. Mondai is French-only: every text shown in a view
+# comes from this file through `t(...)`, never written directly in the view.
+# Rails' own messages (validations, dates, numbers) come from the rails-i18n gem.
+fr:
+  pages:
+    home:
+      title: "Mondai"
+      tagline: "Bienvenue sur Mondai."
