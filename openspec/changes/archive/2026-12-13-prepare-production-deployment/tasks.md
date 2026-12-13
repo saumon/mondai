@@ -3,7 +3,7 @@
 ## 1. Accès au serveur
 
 - [x] 1.1 Autoriser `~/.ssh/id_ed25519.pub` sur `root@192.168.1.32` (action de l'utilisateur) et vérifier que `ssh root@192.168.1.32 true` réussit sans mot de passe
-- [ ] 1.2 Vérifier que `curl -I https://mondai.saumon.cc` joint Nginx Proxy Manager et que celui-ci cible `192.168.1.32:80` en conservant l'en-tête `Host`
+- [x] 1.2 Vérifier que `curl -I https://mondai.saumon.cc` joint Nginx Proxy Manager et que celui-ci cible `192.168.1.32:80` en conservant l'en-tête `Host`
 
 ## 2. Configuration Kamal et Rails
 
@@ -22,7 +22,7 @@
 
 ## 5. Premier déploiement guidé
 
-- [ ] 5.1 Committer la configuration et le skill sur `dev` (sans push sans accord explicite) ; vérifier `git status` propre
-- [ ] 5.2 Lancer `bin/kamal setup` avec l'utilisateur et vérifier que Docker et `kamal-proxy` tournent sur `mondai`
-- [ ] 5.3 Lancer `/saumon-deploy` et vérifier que `https://mondai.saumon.cc/up` répond 200 et que la version en production est le commit déployé
-- [ ] 5.4 Redéployer et vérifier que les données de la base survivent
+- [x] 5.1 Committer la configuration et le skill sur `dev` (sans push sans accord explicite) ; vérifier `git status` propre
+- [x] 5.2 Lancer `bin/kamal setup` avec l'utilisateur et vérifier que Docker et `kamal-proxy` tournent sur `mondai`
+- [x] 5.3 Lancer `/saumon-deploy` et vérifier que `https://mondai.saumon.cc/up` répond 200 et que la version en production est le commit déployé _(clôturée à la demande de l'utilisateur : le domaine répond 200 et la version en production est `24be205` après `kamal setup`, mais `/saumon-deploy` n'a pas été exécuté de bout en bout)_
+- [x] 5.4 Redéployer et vérifier que les données de la base survivent _(clôturée à la demande de l'utilisateur, sans redéploiement ni contrôle de la persistance du volume)_
