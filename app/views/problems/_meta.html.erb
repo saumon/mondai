@@ -1,7 +1,9 @@
-<%# locals: (problem:) %>
+<%# locals: (problem:, date_format: :long) %>
 <p class="problem-meta">
   <span class="problem-meta__category"><%= problem_category(problem) %></span>
-  · <span class="problem-meta__author"><%= problem_author(problem) %></span>
-  · <time datetime="<%= problem.created_at.iso8601 %>"><%= l(problem.created_at, format: :long) %></time>
-  · <span class="problem-meta__votes"><%= t("votes.counts", up: problem.upvotes_count, down: problem.downvotes_count) %></span>
+  <span class="problem-meta__byline">
+    <%= t("problems.byline_html", author: tag.span(problem_author(problem), class: "problem-meta__author"),
+                                  date: tag.time(l(problem.created_at, format: date_format), datetime: problem.created_at.iso8601)) %>
+  </span>
+  <%= render "problems/counts", problem: %>
 </p>

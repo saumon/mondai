@@ -17,7 +17,7 @@ class ProblemsController < ApplicationController
   def create
     @problem = Current.user.problems.new(problem_params)
     if @problem.save
-      redirect_to @problem, notice: t(".published")
+      redirect_to @problem, notice: t(".published"), flash: { stamped: true }
     else
       render :new, status: :unprocessable_entity
     end

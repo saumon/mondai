@@ -21,9 +21,9 @@ class ProblemsTest < ApplicationSystemTestCase
     click_on "Dénoncer un problème"
     assert_selector "h1", text: "Dénoncer un problème"
     fill_in "Titre", with: "Ascenseur en panne"
-    select "Locaux et environnement de travail", from: "Catégorie"
+    choose "Locaux et environnement de travail"
     fill_in "Description", with: "L'ascenseur du bâtiment A est en panne depuis lundi."
-    assert_checked_field "Publier anonymement"
+    assert_checked_field "Publier anonymement", visible: :all
     click_on "Publier"
 
     assert_selector "h1", text: "Ascenseur en panne"
@@ -45,18 +45,21 @@ class ProblemsTest < ApplicationSystemTestCase
     within(item("Ascenseur en panne")) { assert_text "Un salarié" }
     assert_no_text "carol"
 
-    within(item("Ascenseur en panne")) { click_on "▲" }
+    within(item("Ascenseur en panne")) { click_on "Soutenir ce problème" }
     within(item("Ascenseur en panne")) do
-      assert_selector ".vote__button--active", text: "▲"
+      assert_selector ".vote__button--up.vote__button--active"
       assert_selector ".vote__score", text: "1"
       assert_text "1 pour, 0 contre"
     end
 
+    # The vote does not reload the page: the order changes on the next visit.
     # Equal scores (+1): the most recent problem now comes first.
+    visit problems_path
+    assert_selector "h1", text: "Top des problèmes"
     titles = all(".problem-item__title").map(&:text)
     assert_operator titles.index("Ascenseur en panne"), :<, titles.index("Chauffage en panne au bâtiment B")
 
-    within(item("Ascenseur en panne")) { click_on "▲" }
+    within(item("Ascenseur en panne")) { click_on "Retirer mon vote" }
     within(item("Ascenseur en panne")) do
       assert_no_selector ".vote__button--active"
       assert_selector ".vote__score", text: "0"

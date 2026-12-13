@@ -1,0 +1,6 @@
+<%# Decorative ideograms drifting up behind the page. %>
+<div class="floats" aria-hidden="true">
+  <% [ t("decor.seal")[0], t("decor.seal")[1], t("decor.vote_up"), t("decor.stamp"), t("decor.seal")[0], t("decor.seal")[1] ].each_with_index do |glyph, index| %>
+    <span class="floats__glyph brush" style="--i: <%= index %>"><%= glyph %></span>
+  <% end %>
+</div>

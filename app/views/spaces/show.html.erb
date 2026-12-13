@@ -1,17 +1,21 @@
 <% content_for :title, t(".title") %>
 
-<main class="page">
-  <h1 class="page__title"><%= t(".title") %></h1>
-  <p class="page__lead"><%= t(".signed_in_as", pseudo: @user.pseudo) %></p>
+<main class="page space">
+  <%= ink_heading t(".title") %>
+  <%= render "shared/brush_stroke" %>
+  <div class="space__identity">
+    <span class="space__seal brush" aria-hidden="true"><%= t("decor.tab_space") %></span>
+    <p class="page__lead"><%= t(".signed_in_as", pseudo: @user.pseudo) %></p>
+  </div>
 
   <h2 class="page__subtitle"><%= t(".my_problems") %></h2>
   <% if @problems.any? %>
-    <div class="problem-list">
-      <% @problems.each do |problem| %>
-        <%= render "problems/problem", problem: %>
+    <ol class="problem-list">
+      <% @problems.each_with_index do |problem, index| %>
+        <%= render "problems/problem", problem:, index: %>
       <% end %>
-    </div>
+    </ol>
   <% else %>
-    <p class="page__empty"><%= t(".no_problems") %></p>
+    <p class="page__empty"><%= t(".no_problems") %> <%= link_to t(".no_problems_link"), new_problem_path %></p>
   <% end %>
 </main>

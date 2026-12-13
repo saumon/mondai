@@ -1,17 +1,29 @@
-<%# locals: (problem:, my_vote: nil) %>
-<div class="vote">
+<%# locals: (problem:, my_vote: nil, stamped: false, focus: nil) %>
+<%# stamped: rendered right after a vote, to play the stamp without counting the score up again.
+    focus: "up" or "down", the button that keeps the keyboard focus after the page part is replaced. %>
+<div class="vote<%= " vote--stamped" if stamped %>" id="<%= dom_id(problem, :vote) %>">
   <% if problem.authored_by?(Current.user) %>
-    <span class="vote__score"><%= problem.score %></span>
+    <%= render "votes/score", problem:, stamped: %>
   <% else %>
-    <% [ [ 1, "up", "▲" ], [ -1, "down", "▼" ] ].each_with_index do |(value, name, symbol), index| %>
-      <% if my_vote == value %>
-        <%= button_to symbol, problem_vote_path(problem), method: :delete, class: "vote__button vote__button--active",
-                      title: t("votes.cancel"), aria: { label: t("votes.cancel"), pressed: true } %>
-      <% else %>
-        <%= button_to symbol, problem_vote_path(problem), method: :put, params: { value: value },
-                      class: "vote__button", title: t("votes.#{name}"), aria: { label: t("votes.#{name}") } %>
+    <% [ [ 1, "up" ], [ -1, "down" ] ].each_with_index do |(value, name), index| %>
+      <% active = my_vote == value %>
+      <%= button_to problem_vote_path(problem), method: (active ? :delete : :put), params: (active ? {} : { value: value }),
+                    class: [ "vote__button", "vote__button--#{name}", ("vote__button--active" if active) ],
+                    title: (active ? t("votes.cancel") : t("votes.#{name}")),
+                    aria: { label: t("votes.#{name}"), pressed: active }, autofocus: focus == name do %>
+        <span class="vote__glyph brush" aria-hidden="true"><%= t("decor.vote_#{name}") %></span>
+        <% if active %>
+          <% if stamped %>
+            <span class="vote__ring" aria-hidden="true"></span>
+            <% [ [ -38, -30 ], [ 40, -26 ], [ -44, 12 ], [ 46, 16 ], [ -8, -48 ], [ 10, 46 ] ].each do |dx, dy| %>
+              <span class="vote__spark" style="--dx: <%= dx %>px; --dy: <%= dy %>px" aria-hidden="true"></span>
+            <% end %>
+          <% end %>
+          <span class="vote__stamp brush" aria-hidden="true"><%= t("decor.vote_#{name}") %></span>
+        <% end %>
+        <%= render "votes/thumb", direction: name %>
       <% end %>
-      <% if index.zero? %><span class="vote__score"><%= problem.score %></span><% end %>
+      <%= render "votes/score", problem:, stamped: stamped if index.zero? %>
     <% end %>
   <% end %>
 </div>

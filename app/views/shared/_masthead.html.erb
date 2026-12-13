@@ -1,0 +1,9 @@
+<header class="masthead">
+  <%= link_to (authenticated? ? problems_path : root_path), class: "brand" do %>
+    <span class="brand__seal">
+      <span class="brand__glyphs brush" aria-hidden="true"><%= t("decor.seal") %></span>
+    </span>
+    <span class="brand__name"><%= t("shared.navigation.brand") %></span>
+  <% end %>
+  <%= render "shared/navigation" if authenticated? %>
+</header>

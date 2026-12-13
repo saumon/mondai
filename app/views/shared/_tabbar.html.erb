@@ -1,0 +1,11 @@
+<%# Bottom tab bar, shown instead of the navigation links on narrow screens. %>
+<nav class="tabbar" aria-label="<%= t("shared.navigation.label") %>">
+  <%= tabbar_link t("shared.navigation.top"), problems_path, :top, t("decor.tab_top") %>
+  <%= tabbar_link t("shared.navigation.recent"), problems_path(sort: "recent"), :recent, t("decor.tab_recent") %>
+  <%= link_to new_problem_path, class: "tabbar__fab", aria: { current: ("page" if navigation_section == :new) } do %>
+    <span class="tabbar__fab-seal" aria-hidden="true"><span class="nudge brush"><%= t("decor.stamp") %></span></span>
+    <span class="tabbar__fab-caption" aria-hidden="true"><%= t("shared.navigation.new_problem_short") %></span>
+    <span class="visually-hidden"><%= t("shared.navigation.new_problem") %></span>
+  <% end %>
+  <%= tabbar_link t("shared.navigation.space"), space_path, :space, t("decor.tab_space") %>
+</nav>

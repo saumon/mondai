@@ -1,19 +1,24 @@
 <% content_for :title, t(".title.#{@sort}") %>
 
-<main class="page">
-  <h1 class="page__title"><%= t(".title.#{@sort}") %></h1>
+<main class="page problems">
+  <span class="watermark brush" aria-hidden="true"><%= t("decor.seal") %></span>
 
-  <nav class="tabs" aria-label="<%= t(".sort") %>">
-    <%= link_to t(".tabs.top"), problems_path, class: [ "tabs__tab", ("tabs__tab--active" if @sort == "top") ], aria: { current: (@sort == "top" ? "page" : nil) } %>
-    <%= link_to t(".tabs.recent"), problems_path(sort: "recent"), class: [ "tabs__tab", ("tabs__tab--active" if @sort == "recent") ], aria: { current: (@sort == "recent" ? "page" : nil) } %>
+  <%= ink_heading t(".title.#{@sort}") %>
+  <%= render "shared/brush_stroke" %>
+  <p class="page__lead"><%= t(".lead.#{@sort}") %></p>
+
+  <nav class="tabs tabs--<%= @sort %>" aria-label="<%= t(".sort") %>">
+    <span class="tabs__pill" aria-hidden="true"></span>
+    <%= link_to t(".tabs.top"), problems_path, class: "tabs__tab", aria: { current: ("page" if @sort == "top") } %>
+    <%= link_to t(".tabs.recent"), problems_path(sort: "recent"), class: "tabs__tab", aria: { current: ("page" if @sort == "recent") } %>
   </nav>
 
   <% if @problems.any? %>
-    <div class="problem-list">
-      <% @problems.each do |problem| %>
-        <%= render "problems/problem", problem:, my_vote: @my_votes[problem.id] %>
+    <ol class="problem-list">
+      <% @problems.each_with_index do |problem, index| %>
+        <%= render "problems/problem", problem:, my_vote: @my_votes[problem.id], index:, rank: (index + 1 if @sort == "top") %>
       <% end %>
-    </div>
+    </ol>
   <% else %>
     <p class="page__empty"><%= t(".empty") %> <%= link_to t(".empty_link"), new_problem_path %></p>
   <% end %>

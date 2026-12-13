@@ -53,7 +53,9 @@ class SpaceProblemsTest < ActionDispatch::IntegrationTest
 
     get space_path
 
-    assert_select ".page__empty", "Vous n'avez encore publié aucun problème."
+    assert_select ".page__empty", /\AVous n'avez encore publié aucun problème\./ do
+      assert_select "a[href=?]", new_problem_path, "Dénoncer un problème"
+    end
   end
 
   test "every signed-in page has the navigation bar" do
@@ -65,11 +67,39 @@ class SpaceProblemsTest < ActionDispatch::IntegrationTest
       assert_select "nav.navigation" do
         assert_select "a[href=?]", problems_path, "Top"
         assert_select "a[href=?]", problems_path(sort: "recent"), "Récents"
-        assert_select "a[href=?]", new_problem_path, "Dénoncer un problème"
+        assert_select "a[href=?]", new_problem_path, /Dénoncer un problème/
         assert_select "a[href=?]", space_path, "Mon espace"
         assert_select "form[action=?] button", session_path, "Se déconnecter"
       end
+
+      assert_select "nav.tabbar" do
+        assert_select "a[href=?]", problems_path, /Top/
+        assert_select "a[href=?]", problems_path(sort: "recent"), /Récents/
+        assert_select "a[href=?]", new_problem_path, /Dénoncer un problème/
+        assert_select "a[href=?]", space_path, /Mon espace/
+      end
     end
+  end
+
+  test "the navigation marks the current section" do
+    sign_in_as users(:three)
+
+    { problems_path => "Top", problems_path(sort: "recent") => "Récents", space_path => "Mon espace" }.each do |path, label|
+      get path
+
+      assert_select "nav.navigation a[aria-current=page]", count: 1, text: label
+      assert_select "nav.tabbar a[aria-current=page]", count: 1, text: /#{label}/
+    end
+  end
+
+  test "the logo seal leads visitors home and signed-in users to the top" do
+    get new_session_path
+    assert_select "header .brand[href=?]", root_path, /Mondai/
+    assert_select ".brand [aria-hidden=true]", text: "問題"
+
+    sign_in_as users(:three)
+    get space_path
+    assert_select "header .brand[href=?]", problems_path, /Mondai/
   end
 
   test "visitors do not get the navigation bar" do
@@ -77,6 +107,7 @@ class SpaceProblemsTest < ActionDispatch::IntegrationTest
       get path
 
       assert_select "nav.navigation", count: 0
+      assert_select "nav.tabbar", count: 0
     end
   end
 end

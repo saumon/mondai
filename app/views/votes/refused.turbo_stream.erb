@@ -1,0 +1,2 @@
+<%# locals: (message:) %>
+<%= turbo_stream.append "toasts", partial: "shared/toast", locals: { message:, kind: "alert" } %>

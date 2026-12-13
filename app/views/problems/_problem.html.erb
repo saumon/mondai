@@ -1,8 +1,23 @@
-<%# locals: (problem:, my_vote: nil) %>
-<article class="problem-item">
-  <%= render "votes/vote", problem:, my_vote: %>
-  <div class="problem-item__body">
-    <h2 class="problem-item__title"><%= link_to problem.title, problem %></h2>
-    <%= render "problems/meta", problem: %>
-  </div>
-</article>
+<%# locals: (problem:, my_vote: nil, index: 0, rank: nil) %>
+<li class="problem-row" style="--i: <%= index %>">
+  <article class="problem-item">
+    <span class="problem-item__marker">
+      <% if rank %>
+        <span class="problem-item__rank brush" aria-hidden="true"><%= kanji_numeral(rank) %></span>
+        <span class="visually-hidden"><%= t("problems.rank", rank:) %></span>
+      <% else %>
+        <span class="problem-item__date brush" aria-hidden="true"><%= l(problem.created_at, format: :brush) %></span>
+      <% end %>
+    </span>
+    <div class="problem-item__body">
+      <div class="problem-item__heading">
+        <% if rank %>
+          <span class="problem-item__rank-number" aria-hidden="true"><%= t("problems.rank_number", rank:) %></span>
+        <% end %>
+        <h2 class="problem-item__title"><%= link_to problem.title, problem %></h2>
+      </div>
+      <%= render "problems/meta", problem:, date_format: :problem %>
+    </div>
+    <%= render "votes/vote", problem:, my_vote: %>
+  </article>
+</li>

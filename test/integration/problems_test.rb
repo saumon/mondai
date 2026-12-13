@@ -18,26 +18,63 @@ class ProblemsTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Dénoncer un problème"
     assert_select "input[name=?]", "problem[title]"
     assert_select "textarea[name=?]", "problem[description]"
-    assert_select "select[name=?]", "problem[category]"
-    assert_select "label", "Publier anonymement"
+    assert_select "input[type=radio][name=?]", "problem[category]", count: 9
+    assert_select "fieldset legend", "Publication"
+    assert_select "label", /Publier anonymement/
+    assert_select "label", /Signer de mon pseudo/
   end
 
-  test "the anonymous option is checked by default" do
+  test "the anonymous option is selected by default and says what others will see" do
     get new_problem_path
 
-    assert_select "input[type=checkbox][name=?][checked]", "problem[anonymous]"
+    assert_select "input[type=radio][name=?][value='1'][checked]", "problem[anonymous]"
+    assert_select "input[type=radio][name=?][value='0']:not([checked])", "problem[anonymous]"
+    assert_select "label", text: /Publier anonymement.*Les autres salariés verront « Un salarié »\./m
+    assert_select "label", text: /Signer de mon pseudo.*Les autres salariés verront « #{users(:three).pseudo} »\./m
   end
 
   test "the nine categories are offered in order" do
     get new_problem_path
 
-    assert_select "select[name=?] option[value]:not([value=''])", "problem[category]" do |options|
+    assert_select ".chips label" do |labels|
       assert_equal [
         "Organisation et processus", "Communication et management", "Charge de travail et effectifs",
         "Moyens et outils", "Locaux et environnement de travail", "Santé, sécurité et conditions de travail",
         "Formation et évolution", "Rémunération et avantages", "Autre"
-      ], options.map(&:text)
+      ], labels.map { |label| label.text.strip }
     end
+  end
+
+  test "the form shows the character counters and a preview of the problem" do
+    get new_problem_path
+
+    assert_select "#title_count", "0 / 120"
+    assert_select "#description_count", "0 / 5000"
+    assert_select ".preview .preview__title", "Le titre de votre problème"
+    assert_select ".preview", text: /par Un salarié, aujourd'hui/
+  end
+
+  test "after an error the form keeps the entered values, counts them and shows them in the preview" do
+    post problems_path, params: { problem: { title: "Trop", description: "", category: "resources", anonymous: "0" } }
+
+    assert_response :unprocessable_entity
+    assert_select "input[name=?][aria-invalid=true]", "problem[title]"
+    assert_select "#title_count", "4 / 120"
+    assert_select "input[type=radio][name=?][value='0'][checked]", "problem[anonymous]"
+    assert_select ".preview .preview__title", "Trop"
+    assert_select ".preview .problem-meta__category", "Moyens et outils"
+    assert_select ".preview", text: /par #{users(:three).pseudo}, aujourd'hui/
+  end
+
+  test "the new problem is stamped 受理 right after its publication, and only then" do
+    publish
+    follow_redirect!
+
+    assert_select ".problem-detail--received .received[aria-hidden=true]", "受理"
+    assert_select "[role=status]", text: /Votre problème a été publié\./
+
+    get problem_path(Problem.last)
+    assert_select ".received", count: 0
   end
 
   test "publishing creates the problem for its author and shows it" do
@@ -49,7 +86,7 @@ class ProblemsTest < ActionDispatch::IntegrationTest
     assert_equal users(:three), problem.user
     assert_redirected_to problem_path(problem)
     follow_redirect!
-    assert_select ".flash--notice", "Votre problème a été publié."
+    assert_select ".flash--notice .toast__text", "Votre problème a été publié."
     assert_select "h1", "Imprimante en panne"
   end
 
@@ -119,6 +156,23 @@ class ProblemsTest < ActionDispatch::IntegrationTest
     assert_select ".problem-item__title", count: 3 do |titles|
       assert_equal [ problems(:heating).title, newer.title, problems(:vpn).title ], titles.map(&:text)
     end
+  end
+
+  test "the top shows each rank in a Japanese numeral, in digits, and in words for screen readers" do
+    get problems_path
+
+    assert_select ".problem-item", text: /Chauffage en panne/ do
+      assert_select ".problem-item__rank[aria-hidden=true]", "一"
+      assert_select ".problem-item__rank-number[aria-hidden=true]", "1."
+      assert_select ".visually-hidden", "Rang 1"
+    end
+    assert_select ".problem-item", text: /VPN trop lent/ do
+      assert_select ".problem-item__rank", "二"
+      assert_select ".problem-item__rank-number", "2."
+    end
+
+    get problems_path(sort: "recent")
+    assert_select ".problem-item__rank, .problem-item__rank-number", count: 0
   end
 
   test "each item shows title, category, author, date, score and counts" do

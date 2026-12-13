@@ -1,11 +1,30 @@
 <% content_for :title, t(".title") %>
 
-<main class="home">
-  <h1 class="home__title"><%= t(".title") %></h1>
-  <p class="home__tagline"><%= t(".tagline") %></p>
+<main class="page home">
+  <span class="watermark brush" aria-hidden="true"><%= t("decor.seal") %></span>
 
-  <nav class="home__actions" aria-label="<%= t(".account_navigation") %>">
-    <%= link_to t(".sign_in"), new_session_path, class: "button" %>
-    <%= link_to t(".sign_up"), sign_up_path, class: "button button--secondary" %>
-  </nav>
+  <div class="home__hero">
+    <%= ink_heading t(".title"), class: "home__title" %>
+    <%= render "shared/brush_stroke" %>
+    <p class="home__meaning"><span class="home__meaning-glyphs brush" aria-hidden="true"><%= t("decor.seal") %></span> <%= t(".meaning") %></p>
+    <p class="home__tagline"><%= t(".tagline") %></p>
+    <p class="page__lead"><%= t(".lead") %></p>
+
+    <nav class="home__actions" aria-label="<%= t(".account_navigation") %>">
+      <%= link_to t(".sign_up"), sign_up_path, class: "button button--seal" %>
+      <%= link_to t(".sign_in"), new_session_path, class: "button button--secondary" %>
+    </nav>
+  </div>
+
+  <ul class="home__seals" aria-label="<%= t(".seals_label") %>">
+    <% [ [ :anonymous, "anonymous" ], [ :vote_up, "vote_up" ], [ :vote_down, "vote_down" ] ].each_with_index do |(glyph, key), index| %>
+      <li class="home__seal" style="--i: <%= index %>">
+        <span class="home__stamp home__stamp--<%= key %> brush" aria-hidden="true"><%= t("decor.#{glyph}") %></span>
+        <span class="home__seal-text">
+          <strong><%= t(".seals.#{key}.title") %></strong>
+          <%= t(".seals.#{key}.text") %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
 </main>

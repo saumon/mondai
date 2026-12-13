@@ -46,7 +46,7 @@ class SessionsTest < ActionDispatch::IntegrationTest
 
       assert_redirected_to new_session_path
       follow_redirect!
-      assert_select ".flash--alert", "Adresse e-mail ou mot de passe incorrect."
+      assert_select ".flash--alert .toast__text", "Adresse e-mail ou mot de passe incorrect."
     end
   end
 
@@ -76,6 +76,6 @@ class SessionsTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_session_path
     follow_redirect!
-    assert_select ".flash--alert", "Trop de tentatives. Réessayez plus tard."
+    assert_select ".flash--alert .toast__text", "Trop de tentatives. Réessayez plus tard."
   end
 end

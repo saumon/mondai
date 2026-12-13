@@ -1,8 +1,12 @@
 <nav class="navigation" aria-label="<%= t(".label") %>">
-  <%= link_to t(".brand"), problems_path, class: "navigation__brand" %>
-  <%= link_to t(".top"), problems_path %>
-  <%= link_to t(".recent"), problems_path(sort: "recent") %>
-  <%= link_to t(".new_problem"), new_problem_path %>
-  <%= link_to t(".space"), space_path %>
-  <%= button_to t(".sign_out"), session_path, method: :delete, class: "navigation__sign-out" %>
+  <div class="navigation__links">
+    <%= navigation_link t(".top"), problems_path, :top %>
+    <%= navigation_link t(".recent"), problems_path(sort: "recent"), :recent %>
+    <%= navigation_link t(".space"), space_path, :space %>
+  </div>
+  <%= button_to t(".sign_out"), session_path, method: :delete, class: "navigation__sign-out", form_class: "navigation__sign-out-form" %>
+  <%= link_to new_problem_path, class: "button button--seal navigation__cta",
+              aria: { current: ("page" if navigation_section == :new) } do %>
+    <span class="nudge brush" aria-hidden="true"><%= t("decor.stamp") %></span><%= t(".new_problem") %>
+  <% end %>
 </nav>

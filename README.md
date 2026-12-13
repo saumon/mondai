@@ -9,6 +9,7 @@ Application web Ruby on Rails, en français, de remontée de problèmes en entre
 - Authentification native de Rails 8 (`has_secure_password` avec bcrypt, sessions enregistrées en base)
 - Hotwire (Turbo, Stimulus) avec Importmap : pas de build JavaScript
 - CSS natif servi par Propshaft (`app/assets/stylesheets/`) : pas de préprocesseur ni de framework CSS
+- Polices servies par l'application, sans service tiers : sous-ensembles woff2 sous licence OFL dans `app/assets/fonts/`, dont le README explique la régénération
 - Tests avec Minitest ; tests système avec Capybara et Chrome headless
 - Déploiement avec Docker et Kamal sur un serveur unique
 

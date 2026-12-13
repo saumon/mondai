@@ -1,0 +1,6 @@
+<% glyph, tone = { "up" => [ "vote_up", "seal" ], "down" => [ "vote_down", "ink" ], "removed" => [ "removed", "muted" ] }.fetch(@outcome) %>
+<%= turbo_stream.replace dom_id(@problem, :vote), partial: "votes/vote",
+                         locals: { problem: @problem, my_vote: @my_vote, stamped: true, focus: @focus } %>
+<%= turbo_stream.replace dom_id(@problem, :counts), partial: "problems/counts", locals: { problem: @problem } %>
+<%= turbo_stream.append "toasts", partial: "shared/toast",
+                        locals: { message: t("votes.toasts.#{@outcome}"), glyph: t("decor.#{glyph}"), tone: } %>

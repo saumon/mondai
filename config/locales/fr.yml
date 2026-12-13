@@ -2,10 +2,42 @@
 # comes from this file through `t(...)`, never written directly in the view.
 # Rails' own messages (validations, dates, numbers) come from the rails-i18n gem.
 fr:
+  # Decorative ideograms (Hanko identity). Always rendered aria-hidden, with
+  # the French meaning given next to them. Each character must be in the font
+  # subset listed in app/assets/fonts/README.md.
+  decor:
+    seal: "問題"
+    digits: ["一", "二", "三", "四", "五", "六", "七", "八", "九"]
+    ten: "十"
+    hundred: "百"
+    vote_up: "賛"
+    vote_down: "否"
+    stamp: "印"
+    anonymous: "匿名"
+    signed: "署名"
+    received: "受理"
+    tab_top: "上"
+    tab_recent: "新"
+    tab_space: "私"
+    removed: "消"
+    done: "済"
   pages:
     home:
       title: "Mondai"
       tagline: "Bienvenue sur Mondai."
+      meaning: "Mondai : « problème » en japonais."
+      lead: "Signalez les problèmes que vous rencontrez dans l'entreprise, en signant ou anonymement, et soutenez ceux de vos collègues pour les faire remonter."
+      seals_label: "Les sceaux de Mondai"
+      seals:
+        anonymous:
+          title: "Publier anonymement"
+          text: "Par défaut, les autres salariés voient « Un salarié » à la place de votre pseudo."
+        vote_up:
+          title: "Soutenir"
+          text: "Apposez votre sceau sur un problème pour le faire monter dans le Top."
+        vote_down:
+          title: "Contester"
+          text: "Un problème vous semble exagéré ? Dites-le, votre vote reste confidentiel."
       account_navigation: "Compte"
       sign_in: "Se connecter"
       sign_up: "S'inscrire"
@@ -34,6 +66,7 @@ fr:
       signed_in_as: "Connecté en tant que %{pseudo}."
       my_problems: "Mes problèmes"
       no_problems: "Vous n'avez encore publié aucun problème."
+      no_problems_link: "Dénoncer un problème"
   shared:
     navigation:
       label: "Navigation principale"
@@ -41,14 +74,26 @@ fr:
       top: "Top"
       recent: "Récents"
       new_problem: "Dénoncer un problème"
+      new_problem_short: "Dénoncer"
       space: "Mon espace"
       sign_out: "Se déconnecter"
   votes:
-    up: "Voter pour"
-    down: "Voter contre"
+    up: "Soutenir ce problème"
+    down: "Contester ce problème"
     cancel: "Retirer mon vote"
     counts: "%{up} pour, %{down} contre"
+    toasts:
+      up: "Sceau apposé : vous soutenez ce problème."
+      down: "Contestation enregistrée."
+      removed: "Vote retiré."
+  time:
+    formats:
+      problem: "%-d %b %Y"
+      brush: "%-m.%-d"
   problems:
+    rank: "Rang %{rank}"
+    rank_number: "%{rank}."
+    byline_html: "par %{author}, le %{date}"
     author:
       you: "Vous"
       you_anonymous: "Vous (publié anonymement)"
@@ -57,6 +102,9 @@ fr:
       title:
         top: "Top des problèmes"
         recent: "Problèmes récents"
+      lead:
+        top: "Les problèmes que vos collègues soutiennent le plus. Apposez votre sceau pour en faire remonter un."
+        recent: "Les derniers problèmes signalés, du plus récent au plus ancien."
       sort: "Tri des problèmes"
       tabs:
         top: "Top"
@@ -65,9 +113,21 @@ fr:
       empty_link: "Dénoncer un problème"
     new:
       title: "Dénoncer un problème"
-      choose_category: "Choisissez une catégorie"
-      anonymous_hint: "Votre pseudo ne sera pas montré aux autres salariés. Ce choix est définitif."
+      lead: "Décrivez ce qui ne va pas. Une fois publié, le problème ne peut plus être modifié ni supprimé."
+      title_placeholder: "Ex. : Chauffage en panne au bâtiment B"
+      description_placeholder: "Depuis quand, où, qui est concerné ?"
+      counter: "%{count} / %{max}"
+      identity: "Publication"
+      anonymous: "Publier anonymement"
+      anonymous_detail: "Les autres salariés verront « %{name} »."
+      signed: "Signer de mon pseudo"
+      signed_detail: "Les autres salariés verront « %{pseudo} »."
+      identity_hint: "Ce choix est définitif."
       submit: "Publier"
+      preview:
+        label: "Aperçu dans la liste"
+        placeholder: "Le titre de votre problème"
+        byline: "par %{author}, aujourd'hui"
     create:
       published: "Votre problème a été publié."
     categories:

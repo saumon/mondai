@@ -77,7 +77,7 @@ class VotesTest < ActionDispatch::IntegrationTest
       delete problem_vote_path(problems(:heating))
     end
     follow_redirect!
-    assert_select ".flash--alert", count: 0
+    assert_select ".flash--alert .toast__text", count: 0
   end
 
   test "an author cannot vote on their own problem, anonymous or signed" do
@@ -88,7 +88,7 @@ class VotesTest < ActionDispatch::IntegrationTest
         vote problem, 1
       end
       follow_redirect!
-      assert_select ".flash--alert", "Vous ne pouvez pas voter sur votre propre problème."
+      assert_select ".flash--alert .toast__text", "Vous ne pouvez pas voter sur votre propre problème."
     end
   end
 
@@ -133,7 +133,9 @@ class VotesTest < ActionDispatch::IntegrationTest
     [ problems_path, problem_path(problems(:heating)) ].each do |path|
       get path
       assert_select ".problem-item, .problem-detail", text: /Chauffage en panne/ do
-        assert_select ".vote__button--active[aria-pressed=true]", "▲"
+        assert_select ".vote__button--up.vote__button--active[aria-pressed=true][aria-label=?]", "Soutenir ce problème"
+        assert_select ".vote__button--up .vote__thumb--up[aria-hidden=true] svg"
+        assert_select ".vote__button--down .vote__thumb--down[aria-hidden=true] svg"
       end
     end
   end

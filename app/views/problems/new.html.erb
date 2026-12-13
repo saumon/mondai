@@ -1,38 +1,100 @@
 <% content_for :title, t(".title") %>
 
-<main class="page">
-  <h1 class="page__title"><%= t(".title") %></h1>
+<main class="page compose">
+  <%= ink_heading t(".title") %>
+  <%= render "shared/brush_stroke" %>
+  <p class="page__lead"><%= t(".lead") %></p>
 
-  <%= form_with model: @problem, class: "form form--wide" do |form| %>
-    <% if @problem.errors.any? %>
-      <ul class="form__errors" role="alert">
-        <% @problem.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
+  <div class="compose__grid" data-controller="problem-preview"
+       data-problem-preview-pseudo-value="<%= Current.user.pseudo %>"
+       data-problem-preview-anonymous-name-value="<%= t("problems.author.anonymous") %>"
+       data-problem-preview-placeholder-value="<%= t(".preview.placeholder") %>"
+       data-problem-preview-byline-value="<%= t(".preview.byline", author: "%{author}") %>">
+    <%= form_with model: @problem, class: "form", data: { action: "input->problem-preview#update change->problem-preview#update" } do |form| %>
+      <% if @problem.errors.any? %>
+        <ul class="form__errors" role="alert">
+          <% @problem.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <div class="form__field" style="--i: 0">
+        <div class="form__label-row">
+          <%= form.label :title %>
+          <span class="form__counter" id="title_count" data-problem-preview-target="titleCount"><%= t(".counter", count: @problem.title.to_s.length, max: 120) %></span>
+        </div>
+        <div class="form__control">
+          <%= form.text_field :title, required: true, autofocus: true, minlength: 5, maxlength: 120,
+                              placeholder: t(".title_placeholder"), aria: { describedby: "title_count" },
+                              data: { problem_preview_target: "title" } %>
+        </div>
+      </div>
+
+      <fieldset class="form__field form__group" style="--i: 1">
+        <legend class="form__legend"><%= Problem.human_attribute_name(:category) %></legend>
+        <div class="chips">
+          <%= form.collection_radio_buttons :category, category_options, :last, :first do |choice| %>
+            <%= choice.label(class: "chip") { choice.radio_button(class: "visually-hidden", required: true) + tag.span(choice.text) } %>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <div class="form__field" style="--i: 2">
+        <div class="form__label-row">
+          <%= form.label :description %>
+          <span class="form__counter" id="description_count" data-problem-preview-target="descriptionCount"><%= t(".counter", count: @problem.description.to_s.length, max: 5000) %></span>
+        </div>
+        <div class="form__control">
+          <%= form.text_area :description, required: true, rows: 8, minlength: 10, maxlength: 5000,
+                             placeholder: t(".description_placeholder"), aria: { describedby: "description_count" },
+                             data: { problem_preview_target: "description" } %>
+        </div>
+      </div>
+
+      <fieldset class="form__field form__group" style="--i: 3" aria-describedby="identity_hint">
+        <legend class="form__legend"><%= t(".identity") %></legend>
+        <div class="identity">
+          <%= form.label :anonymous, value: "1", class: "identity__choice" do %>
+            <%= form.radio_button :anonymous, "1", checked: @problem.anonymous?, class: "visually-hidden" %>
+            <span class="identity__seal brush" aria-hidden="true"><%= t("decor.anonymous") %></span>
+            <span class="identity__text">
+              <strong><%= t(".anonymous") %></strong>
+              <span><%= t(".anonymous_detail", name: t("problems.author.anonymous")) %></span>
+            </span>
+          <% end %>
+          <%= form.label :anonymous, value: "0", class: "identity__choice" do %>
+            <%= form.radio_button :anonymous, "0", checked: !@problem.anonymous?, class: "visually-hidden" %>
+            <span class="identity__seal brush" aria-hidden="true"><%= t("decor.signed") %></span>
+            <span class="identity__text">
+              <strong><%= t(".signed") %></strong>
+              <span><%= t(".signed_detail", pseudo: Current.user.pseudo) %></span>
+            </span>
+          <% end %>
+        </div>
+        <p class="form__hint" id="identity_hint"><%= t(".identity_hint") %></p>
+      </fieldset>
+
+      <div class="form__actions">
+        <%= form.button class: "button button--seal button--large" do %>
+          <span class="brush" aria-hidden="true"><%= t("decor.stamp") %></span><%= t(".submit") %>
         <% end %>
-      </ul>
+      </div>
     <% end %>
 
-    <div class="form__field">
-      <%= form.label :title %>
-      <%= form.text_field :title, required: true, autofocus: true, minlength: 5, maxlength: 120 %>
-    </div>
-
-    <div class="form__field">
-      <%= form.label :category %>
-      <%= form.select :category, category_options, { include_blank: t(".choose_category") }, required: true %>
-    </div>
-
-    <div class="form__field">
-      <%= form.label :description %>
-      <%= form.text_area :description, required: true, rows: 8, minlength: 10, maxlength: 5000 %>
-    </div>
-
-    <div class="form__field form__field--checkbox">
-      <%= form.check_box :anonymous %>
-      <%= form.label :anonymous %>
-      <small class="form__hint"><%= t(".anonymous_hint") %></small>
-    </div>
-
-    <%= form.submit t(".submit"), class: "button" %>
-  <% end %>
+    <aside class="preview" aria-label="<%= t(".preview.label") %>">
+      <p class="preview__label"><%= t(".preview.label") %></p>
+      <div class="preview__card">
+        <span class="preview__glyph brush" aria-hidden="true"><%= t("decor.tab_recent") %></span>
+        <div class="preview__body">
+          <p class="preview__title<%= " preview__title--placeholder" if @problem.title.blank? %>" data-problem-preview-target="previewTitle"><%= @problem.title.presence || t(".preview.placeholder") %></p>
+          <p class="problem-meta">
+            <span class="problem-meta__category" data-problem-preview-target="previewCategory"<%= " hidden" unless @problem.category.in?(Problem::CATEGORIES) %>><%= problem_category(@problem) if @problem.category.in?(Problem::CATEGORIES) %></span>
+            <span data-problem-preview-target="previewAuthor"><%= t(".preview.byline", author: @problem.anonymous? ? t("problems.author.anonymous") : Current.user.pseudo) %></span>
+          </p>
+          <p class="preview__counts"><%= t("votes.counts", up: 0, down: 0) %></p>
+        </div>
+      </div>
+    </aside>
+  </div>
 </main>

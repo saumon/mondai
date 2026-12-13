@@ -6,6 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Mondai">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ffffff">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -18,14 +19,21 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <%= preload_link_tag "zen-kaku-gothic-new-regular.woff2" %>
+    <%= preload_link_tag "reggae-one-latin.woff2" %>
+    <%= preload_link_tag "yuji-syuku-decor.woff2" %>
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= render "shared/navigation" if authenticated? %>
-    <%= render "shared/flash" %>
+  <body class="<%= "has-tabbar" if authenticated? %>">
+    <%= render "shared/floating_kanji" %>
+    <%= render "shared/masthead" %>
+    <%= render "shared/tabbar" if authenticated? %>
+    <div id="toasts" class="toasts" aria-live="polite">
+      <%= render "shared/flash" %>
+    </div>
     <%= yield %>
   </body>
 </html>

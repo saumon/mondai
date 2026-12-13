@@ -1,0 +1,9 @@
+<%# locals: (message:, kind: "notice", glyph: nil, tone: nil) %>
+<% glyph ||= kind == "alert" ? t("decor.vote_down") : t("decor.done") %>
+<% tone ||= kind == "alert" ? "ink" : "seal" %>
+<p class="toast flash flash--<%= kind %>" role="<%= kind == "alert" ? "alert" : "status" %>"
+   data-controller="toast" data-toast-persist-value="<%= kind == "alert" %>"
+   data-action="mouseenter->toast#pause mouseleave->toast#resume">
+  <span class="toast__seal toast__seal--<%= tone %> brush" aria-hidden="true"><%= glyph %></span>
+  <span class="toast__text"><%= message %></span>
+</p>

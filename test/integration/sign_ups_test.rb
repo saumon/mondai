@@ -53,6 +53,9 @@ class SignUpsTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
     assert_select ".form__errors li", "Adresse e-mail est déjà utilisée"
+    assert_select "input[name=?][aria-invalid=true]", "user[email_address]"
+    assert_select "input[name=?][aria-invalid]", "user[pseudo]", count: 0
+    assert_select ".field_with_errors", count: 0
   end
 
   test "the uniqueness check ignores case and spaces" do
@@ -145,6 +148,6 @@ class SignUpsTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to sign_up_path
     follow_redirect!
-    assert_select ".flash--alert", "Trop de tentatives. Réessayez plus tard."
+    assert_select ".flash--alert .toast__text", "Trop de tentatives. Réessayez plus tard."
   end
 end

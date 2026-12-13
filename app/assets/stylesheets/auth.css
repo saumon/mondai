@@ -1,91 +1,22 @@
+/* Sign in and sign up: a narrow column with the inked title. */
 .auth {
   display: grid;
-  grid-template-columns: minmax(0, 24rem);
-  gap: 1.25rem;
-  align-content: center;
+  grid-template-columns: minmax(0, 26rem);
+  gap: 2rem;
   justify-content: center;
-  justify-items: center;
-  min-block-size: 100dvh;
-  padding: 2rem;
+  padding: 4rem 1.5rem 6rem;
 
-  .auth__title {
-    margin: 0;
-    font-size: clamp(1.75rem, 5vw, 2.5rem);
-    letter-spacing: -0.02em;
+  @media (max-width: 45rem) {
+    padding-block-start: 2rem;
+  }
+
+  .ink {
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
   }
 
   .auth__alternative {
     margin: 0;
-    color: var(--color-muted);
-  }
-}
-
-.form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  inline-size: 100%;
-
-  .form__field {
-    display: grid;
-    gap: 0.25rem;
-  }
-
-  .form__field label {
-    font-weight: 600;
-  }
-
-  .form__field input {
-    inline-size: 100%;
-    padding: 0.6rem 0.75rem;
-    font: inherit;
-    color: inherit;
-    background: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-  }
-
-  .form__hint {
-    color: var(--color-muted);
-  }
-
-  .form__errors {
-    margin: 0;
-    padding: 0.75rem 1rem 0.75rem 2rem;
-    color: var(--color-danger);
-    border: 1px solid var(--color-danger);
-    border-radius: 0.5rem;
-  }
-}
-
-.button {
-  display: inline-block;
-  padding: 0.6rem 1.25rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--color-background);
-  text-decoration: none;
-  background: var(--color-text);
-  border: 1px solid var(--color-text);
-  border-radius: 0.5rem;
-  cursor: pointer;
-
-  &.button--secondary {
-    color: var(--color-text);
-    background: transparent;
-  }
-}
-
-.flash {
-  margin: 0;
-  padding: 0.75rem 1rem;
-  text-align: center;
-
-  &.flash--alert {
-    color: var(--color-danger);
-  }
-
-  &.flash--notice {
-    color: var(--color-success);
+    color: var(--ink-muted);
+    animation: ink-in var(--duration-ink) ease-out 0.6s both;
   }
 }

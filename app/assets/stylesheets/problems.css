@@ -1,190 +1,407 @@
-.navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  align-items: center;
-  padding: 0.75rem 1.5rem;
-  border-block-end: 1px solid var(--color-border);
+/* Problem lists (Top, Récents, Mon espace) and problem detail. */
 
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
-
-  .navigation__brand {
-    margin-inline-end: auto;
-    font-weight: 700;
-  }
-
-  form {
-    display: contents;
-  }
-
-  .navigation__sign-out {
-    padding: 0;
-    font: inherit;
-    color: var(--color-muted);
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-}
-
-.page {
-  inline-size: min(100% - 2rem, 48rem);
-  margin-inline: auto;
-  padding-block: 2rem;
-
-  .page__title {
-    margin: 0 0 1rem;
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    letter-spacing: -0.01em;
-  }
-
-  .page__subtitle {
-    margin: 2rem 0 1rem;
-    font-size: 1.25rem;
-  }
-
-  .page__lead,
-  .page__empty {
-    color: var(--color-muted);
-  }
-}
-
+/* Top / Récents switch: a dark pill slides under the current tab. */
 .tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin-block-end: 1.5rem;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 7.5rem);
+  margin: 2rem 0 1.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-pill);
+
+  .tabs__pill {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-start: 0.25rem;
+    inline-size: 7.5rem;
+    block-size: var(--tap);
+    background: var(--ink);
+    border-radius: var(--radius-pill);
+  }
+
+  &.tabs--top .tabs__pill {
+    animation: pill-to-top 0.45s var(--ease-spring) both;
+  }
+
+  &.tabs--recent .tabs__pill {
+    transform: translateX(100%);
+    animation: pill-to-recent 0.45s var(--ease-spring) both;
+  }
 
   .tabs__tab {
-    padding: 0.35rem 0.9rem;
-    color: var(--color-text);
+    position: relative;
+    display: grid;
+    place-items: center;
+    block-size: var(--tap);
+    font-weight: 700;
     text-decoration: none;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
+    transition: color 0.3s;
+
+    &[aria-current="page"] {
+      color: var(--paper);
+    }
+
+    &:not([aria-current="page"]):hover {
+      color: var(--seal-text);
+    }
   }
 
-  .tabs__tab--active {
-    color: var(--color-background);
-    background: var(--color-text);
-    border-color: var(--color-text);
+  @media (max-width: 45rem) {
+    grid-template-columns: repeat(2, 6.875rem);
+    margin-block: 1rem 0.375rem;
+
+    .tabs__pill {
+      inline-size: 6.875rem;
+    }
   }
 }
 
+@keyframes pill-to-top {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes pill-to-recent {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* List rows: they ink in one after the other. */
 .problem-list {
-  display: grid;
-  gap: 0.75rem;
+  max-inline-size: 56rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.problem-item,
-.problem-detail {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start;
+.problem-row {
+  border-block-start: 1px solid var(--rule);
+  animation: ink-in var(--duration-ink) ease-out calc(0.35s + min(var(--i), 12) * 0.07s) both;
 }
 
 .problem-item {
-  padding: 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-inline: -0.75rem;
+  padding: 1.625rem 0.75rem;
+  border-radius: 6px;
+
+  &:hover .problem-item__rank {
+    transform: rotate(-12deg) scale(1.18);
+  }
+
+  .problem-item__marker {
+    text-align: center;
+  }
+
+  .problem-item__rank {
+    display: inline-block;
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--seal);
+    transition: transform 0.35s var(--ease-stamp);
+  }
+
+  /* The rank in digits before the title, for easy reading. */
+  .problem-item__heading {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .problem-item__rank-number {
+    flex: none;
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--seal-text);
+  }
+
+  .problem-item__date {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--seal);
+  }
 
   .problem-item__title {
     margin: 0;
-    font-size: 1.05rem;
-  }
-
-  .problem-item__title a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .problem-item__title a:hover {
-    text-decoration: underline;
-  }
-}
-
-.problem-meta {
-  margin: 0.35rem 0 0;
-  font-size: 0.875rem;
-  color: var(--color-muted);
-}
-
-.problem-detail__description {
-  margin: 1.5rem 0 0;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.vote {
-  display: grid;
-  justify-items: center;
-  gap: 0.15rem;
-
-  form {
-    display: contents;
-  }
-
-  .vote__button {
-    inline-size: 2rem;
-    block-size: 1.75rem;
-    padding: 0;
-    font: inherit;
-    font-size: 0.8rem;
-    color: var(--color-muted);
-    background: transparent;
-    border: 1px solid var(--color-border);
-    border-radius: 0.375rem;
-    cursor: pointer;
-  }
-
-  .vote__button:hover {
-    color: var(--color-text);
-    border-color: var(--color-text);
-  }
-
-  .vote__button--active {
-    color: var(--color-background);
-    background: var(--color-text);
-    border-color: var(--color-text);
-  }
-
-  .vote__score {
+    font-size: 1.3125rem;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+
+    a {
+      text-decoration: none;
+      background: linear-gradient(var(--seal), var(--seal)) 0 100% / 0 2px no-repeat;
+      transition: background-size 0.35s;
+
+      &:hover {
+        background-size: 100% 2px;
+      }
+    }
+  }
+
+  @media (max-width: 45rem) {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.375rem 0.75rem;
+    align-items: start;
+    margin-inline: -0.5rem;
+    padding: 1.25rem 0.5rem;
+
+    .problem-item__rank {
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+
+    .problem-item__date {
+      font-size: 0.9375rem;
+    }
+
+    .problem-item__title {
+      font-size: 1.0625rem;
+    }
+
+    .problem-item__rank-number {
+      font-size: 1.0625rem;
+    }
+
+    .vote {
+      grid-column: 2;
+    }
   }
 }
 
-.form--wide {
-  inline-size: 100%;
+/* Category, author, date and counts. */
+.problem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 0.625rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
 
-  textarea,
-  select {
-    inline-size: 100%;
-    padding: 0.6rem 0.75rem;
-    font: inherit;
-    color: inherit;
-    background: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
+  .problem-meta__category {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    color: var(--seal-text);
+    border: 1px solid var(--seal-soft);
+    border-radius: 4px;
+    transition: transform 0.25s;
+
+    &:hover {
+      transform: rotate(-4deg) scale(1.05);
+    }
   }
 
-  .form__field--checkbox {
-    grid-template-columns: auto 1fr;
+  .problem-meta__votes {
+    display: inline-block;
+  }
+}
+
+/* Detail page */
+.problem-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) auto;
+  gap: 2rem 3rem;
+  align-items: start;
+
+  /* A problem's title is written by its author: it keeps the text font. */
+  .problem-detail__title {
+    font-family: var(--font-text);
+    font-size: clamp(1.875rem, 4.5vw, 3.25rem);
+    font-weight: 900;
+  }
+
+  .problem-meta {
+    margin-block-start: 1.5rem;
+    animation: ink-in var(--duration-ink) ease-out 0.4s both;
+  }
+
+  .problem-detail__description {
+    margin: 2rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    animation: ink-in var(--duration-ink) ease-out 0.5s both;
+  }
+
+  .vote {
+    position: sticky;
+    inset-block-start: 2rem;
+    animation: ink-in var(--duration-ink) ease-out 0.6s both;
+  }
+
+  @media (max-width: 45rem) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .vote {
+      position: static;
+      grid-row: 2;
+    }
+  }
+}
+
+/* Mon espace */
+.space {
+  .space__identity {
+    display: flex;
+    gap: 1rem;
     align-items: center;
-    column-gap: 0.5rem;
+    margin-block-start: 1rem;
+
+    .page__lead {
+      margin: 0;
+    }
   }
 
-  .form__field--checkbox input {
-    inline-size: auto;
+  .space__seal {
+    display: grid;
+    flex: 0 0 3rem;
+    place-items: center;
+    block-size: 3rem;
+    font-size: 1.25rem;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px var(--paper);
+    transform: rotate(-6deg);
+    animation: stamp-in 0.7s var(--ease-stamp) 0.6s both;
+  }
+}
+
+/* Publication form with its live preview */
+.compose {
+  .compose__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23.75rem;
+    gap: 3.5rem;
+    align-items: start;
+    margin-block-start: 2.5rem;
+
+    @media (max-width: 56rem) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.preview {
+  position: sticky;
+  inset-block-start: 2rem;
+  animation: ink-in var(--duration-ink) ease-out 0.5s both;
+
+  @media (max-width: 56rem) {
+    position: static;
   }
 
-  .form__field--checkbox .form__hint {
-    grid-column: 1 / -1;
+  .preview__label {
+    margin: 0 0 0.875rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
   }
+
+  .preview__card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.625rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    box-shadow: 0 1.125rem 2.5rem rgb(31 29 26 / 8%);
+    animation: bob 6s ease-in-out 1.5s infinite;
+  }
+
+  .preview__glyph {
+    font-size: 2.125rem;
+    line-height: 1;
+    color: var(--seal);
+  }
+
+  .preview__body {
+    min-inline-size: 0;
+  }
+
+  .preview__title {
+    margin: 0;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .preview__title--placeholder {
+    color: var(--ink-muted);
+  }
+
+  .problem-meta {
+    margin-block-start: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .preview__counts {
+    margin: 0.875rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+}
+
+@keyframes bob {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(0.6deg) translateY(-6px); }
+}
+
+/* 受理 ("received") stamped on a problem right after its publication. */
+.problem-detail--received {
+  position: relative;
+  animation: quake 0.45s ease-out 0.6s both;
+
+  .received {
+    /* Physical offsets: logical ones would follow the vertical writing mode. */
+    position: absolute;
+    top: -1.5rem;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 7.5rem;
+    block-size: 7.5rem;
+    font-size: 2.375rem;
+    line-height: 1;
+    color: var(--paper);
+    writing-mode: vertical-rl;
+    pointer-events: none;
+    background: var(--seal);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 4px var(--seal), inset 0 0 0 7px var(--paper);
+    opacity: 0.92;
+    /* Printed like ink: the text under the stamp stays readable. */
+    mix-blend-mode: multiply;
+    transform: rotate(-12deg);
+    animation: big-stamp 0.6s var(--ease-stamp) 0.3s both;
+
+    @media (max-width: 45rem) {
+      top: -0.5rem;
+      inline-size: 5rem;
+      block-size: 5rem;
+      font-size: 1.5rem;
+    }
+  }
+}
+
+@keyframes big-stamp {
+  0% { transform: scale(3) rotate(-30deg); opacity: 0.3; }
+  70% { opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); opacity: 0.92; }
+}
+
+@keyframes quake {
+  0%, 100% { transform: none; }
+  25% { transform: translate(-6px, 4px); }
+  50% { transform: translate(5px, -3px); }
+  75% { transform: translate(-2px, 2px); }
 }

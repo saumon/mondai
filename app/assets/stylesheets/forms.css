@@ -1,0 +1,246 @@
+/* Forms: underlined fields that ink in red on focus, and shake on error. */
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  inline-size: 100%;
+
+  .form__field {
+    display: grid;
+    gap: 0.25rem;
+    animation: ink-in var(--duration-ink) ease-out calc(0.2s + var(--i, 0) * 0.08s) both;
+  }
+
+  .form__label-row {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  label,
+  .form__legend {
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .form__control {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: 3px;
+      content: "";
+      background: var(--seal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-brush);
+    }
+
+    &:focus-within::after {
+      transform: scaleX(1);
+    }
+  }
+
+  input:where([type="text"], [type="email"], [type="password"]),
+  textarea {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: 0.5rem 0;
+    font: inherit;
+    font-size: 1.0625rem;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-block-end: 1px solid var(--ink-muted);
+    border-radius: 0;
+    outline: none;
+
+    &::placeholder {
+      color: var(--ink-muted);
+      opacity: 1;
+    }
+
+    &[aria-invalid="true"] {
+      border-block-end: 2px solid var(--seal);
+      animation: shake 0.45s ease-out both;
+    }
+  }
+
+  textarea {
+    min-block-size: 10rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  .form__hint {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .form__counter {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+  }
+
+  .form__counter--full {
+    font-weight: 700;
+    color: var(--seal-text);
+  }
+
+  .form__errors {
+    margin: 0;
+    padding: 1rem 1.25rem 1rem 2.25rem;
+    color: var(--seal-text);
+    background: var(--seal-pale);
+    border-inline-start: 4px solid var(--seal);
+    border-radius: var(--radius);
+    animation: shake 0.45s ease-out both;
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    animation: ink-in var(--duration-ink) ease-out 0.5s both;
+  }
+}
+
+/* Groups of choices */
+.form__group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  .form__legend {
+    margin-block-end: 0.75rem;
+  }
+}
+
+/* Category chips: radio buttons that get stamped when chosen. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+
+  &:has([aria-invalid="true"]) {
+    animation: shake 0.45s ease-out both;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap);
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    cursor: pointer;
+    background: var(--paper);
+    border: 1px solid var(--ink-muted);
+    border-radius: 6px;
+    transition: transform 0.2s, background-color 0.25s, color 0.25s, border-color 0.25s;
+
+    &:hover {
+      border-color: var(--seal);
+      transform: rotate(-3deg) scale(1.05);
+    }
+
+    &:has(:checked) {
+      font-weight: 700;
+      color: var(--paper);
+      background: var(--seal);
+      border-color: var(--seal);
+      transform: rotate(-2deg);
+      animation: chip-stamp 0.4s var(--ease-stamp) both;
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid var(--seal);
+      outline-offset: 3px;
+    }
+  }
+}
+
+@keyframes chip-stamp {
+  from { transform: scale(1.5) rotate(-12deg); }
+  to { transform: rotate(-2deg); }
+}
+
+/* Anonymous or signed: two seals, 匿名 and 署名. */
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  .identity__choice {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+    max-inline-size: 22rem;
+    font-weight: 400;
+    cursor: pointer;
+
+    &:hover .identity__seal {
+      transform: rotate(-10deg) scale(1.06);
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid var(--seal);
+      outline-offset: 4px;
+      border-radius: var(--radius);
+    }
+  }
+
+  .identity__seal {
+    display: grid;
+    flex: 0 0 4rem;
+    place-items: center;
+    /* Physical sizes: logical ones would follow the vertical writing mode. */
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.125rem;
+    line-height: 1.05;
+    color: var(--ink);
+    writing-mode: vertical-rl;
+    background: var(--paper);
+    border: 2px dashed var(--ink-muted);
+    border-radius: 50%;
+    transition: transform 0.25s var(--ease-stamp), background-color 0.25s, color 0.25s;
+  }
+
+  .identity__choice:has(:checked) .identity__seal {
+    color: var(--paper);
+    background: var(--seal);
+    border: 2px solid var(--seal);
+    box-shadow: inset 0 0 0 3px var(--seal), inset 0 0 0 5px var(--paper);
+    transform: rotate(-8deg);
+    animation: stamp-hit var(--duration-stamp) var(--ease-stamp) both;
+  }
+
+  .identity__text {
+    display: grid;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+
+    strong {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+  }
+}
+
+.form__group .form__hint {
+  margin: 0.875rem 0 0;
+}
+
+.button--large {
+  min-block-size: 3.5rem;
+  padding-inline: 1.875rem;
+  font-size: 1.0625rem;
+}

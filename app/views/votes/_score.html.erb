@@ -1,0 +1,3 @@
+<%# locals: (problem:, stamped: false) %>
+<span class="vote__score<%= " vote__score--negative" if problem.score.negative? %>"
+      data-controller="count-up" data-count-up-animate-value="<%= !stamped %>"><%= problem.score %></span>

@@ -1,12 +1,19 @@
 <% content_for :title, @problem.title %>
 
 <main class="page">
-  <article class="problem-detail">
-    <%= render "votes/vote", problem: @problem, my_vote: @my_votes[@problem.id] %>
+  <span class="watermark brush" aria-hidden="true"><%= t("decor.seal") %></span>
+
+  <article class="problem-detail<%= " problem-detail--received" if flash[:stamped] %>">
+    <% if flash[:stamped] %>
+      <%# Stamped once, right after publication. %>
+      <span class="received brush" aria-hidden="true"><%= t("decor.received") %></span>
+    <% end %>
     <div class="problem-detail__body">
-      <h1 class="page__title"><%= @problem.title %></h1>
+      <%= ink_heading @problem.title, class: "problem-detail__title" %>
+      <%= render "shared/brush_stroke" %>
       <%= render "problems/meta", problem: @problem %>
       <p class="problem-detail__description"><%= @problem.description %></p>
     </div>
+    <%= render "votes/vote", problem: @problem, my_vote: @my_votes[@problem.id] %>
   </article>
 </main>

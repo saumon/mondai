@@ -1,0 +1,3 @@
+<%# locals: (problem:) %>
+<%= tag.span t("votes.counts", up: problem.upvotes_count, down: problem.downvotes_count),
+             class: "problem-meta__votes", id: dom_id(problem, :counts) %>
