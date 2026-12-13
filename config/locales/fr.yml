@@ -32,9 +32,63 @@ fr:
     show:
       title: "Mon espace"
       signed_in_as: "Connecté en tant que %{pseudo}."
+      my_problems: "Mes problèmes"
+      no_problems: "Vous n'avez encore publié aucun problème."
+  shared:
+    navigation:
+      label: "Navigation principale"
+      brand: "Mondai"
+      top: "Top"
+      recent: "Récents"
+      new_problem: "Dénoncer un problème"
+      space: "Mon espace"
       sign_out: "Se déconnecter"
+  votes:
+    up: "Voter pour"
+    down: "Voter contre"
+    cancel: "Retirer mon vote"
+    counts: "%{up} pour, %{down} contre"
+  problems:
+    author:
+      you: "Vous"
+      you_anonymous: "Vous (publié anonymement)"
+      anonymous: "Un salarié"
+    index:
+      title:
+        top: "Top des problèmes"
+        recent: "Problèmes récents"
+      sort: "Tri des problèmes"
+      tabs:
+        top: "Top"
+        recent: "Récents"
+      empty: "Aucun problème n'a encore été signalé."
+      empty_link: "Dénoncer un problème"
+    new:
+      title: "Dénoncer un problème"
+      choose_category: "Choisissez une catégorie"
+      anonymous_hint: "Votre pseudo ne sera pas montré aux autres salariés. Ce choix est définitif."
+      submit: "Publier"
+    create:
+      published: "Votre problème a été publié."
+    categories:
+      organization: "Organisation et processus"
+      communication: "Communication et management"
+      workload: "Charge de travail et effectifs"
+      resources: "Moyens et outils"
+      premises: "Locaux et environnement de travail"
+      health_safety: "Santé, sécurité et conditions de travail"
+      training: "Formation et évolution"
+      compensation: "Rémunération et avantages"
+      other: "Autre"
   activerecord:
     attributes:
+      vote:
+        value: "Vote"
+      problem:
+        title: "Titre"
+        description: "Description"
+        category: "Catégorie"
+        anonymous: "Publier anonymement"
       user:
         email_address: "Adresse e-mail"
         pseudo: "Pseudo"
@@ -42,6 +96,12 @@ fr:
         password_confirmation: "Confirmation du mot de passe"
     errors:
       models:
+        problem:
+          attributes:
+            category:
+              inclusion: "n'est pas valide"
+        vote:
+          own_problem: "Vous ne pouvez pas voter sur votre propre problème."
         user:
           attributes:
             email_address:

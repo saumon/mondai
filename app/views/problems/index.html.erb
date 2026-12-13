@@ -1,0 +1,20 @@
+<% content_for :title, t(".title.#{@sort}") %>
+
+<main class="page">
+  <h1 class="page__title"><%= t(".title.#{@sort}") %></h1>
+
+  <nav class="tabs" aria-label="<%= t(".sort") %>">
+    <%= link_to t(".tabs.top"), problems_path, class: [ "tabs__tab", ("tabs__tab--active" if @sort == "top") ], aria: { current: (@sort == "top" ? "page" : nil) } %>
+    <%= link_to t(".tabs.recent"), problems_path(sort: "recent"), class: [ "tabs__tab", ("tabs__tab--active" if @sort == "recent") ], aria: { current: (@sort == "recent" ? "page" : nil) } %>
+  </nav>
+
+  <% if @problems.any? %>
+    <div class="problem-list">
+      <% @problems.each do |problem| %>
+        <%= render "problems/problem", problem:, my_vote: @my_votes[problem.id] %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="page__empty"><%= t(".empty") %> <%= link_to t(".empty_link"), new_problem_path %></p>
+  <% end %>
+</main>

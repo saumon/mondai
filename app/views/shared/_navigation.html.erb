@@ -1,0 +1,8 @@
+<nav class="navigation" aria-label="<%= t(".label") %>">
+  <%= link_to t(".brand"), problems_path, class: "navigation__brand" %>
+  <%= link_to t(".top"), problems_path %>
+  <%= link_to t(".recent"), problems_path(sort: "recent") %>
+  <%= link_to t(".new_problem"), new_problem_path %>
+  <%= link_to t(".space"), space_path %>
+  <%= button_to t(".sign_out"), session_path, method: :delete, class: "navigation__sign-out" %>
+</nav>

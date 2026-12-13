@@ -2,7 +2,7 @@ require "test_helper"
 
 # Covers the "private page" requirement of `authentication`.
 class SpacesTest < ActionDispatch::IntegrationTest
-  test "a signed-in user sees the space with their email and a way to sign out" do
+  test "a signed-in user sees the space with their pseudo, not their email, and a way to sign out" do
     user = users(:one)
     sign_in_as user
 
@@ -29,5 +29,54 @@ class SpacesTest < ActionDispatch::IntegrationTest
     post session_path, params: { email_address: users(:one).email_address, password: "password" }
 
     assert_redirected_to space_url
+  end
+end
+
+# Covers "Mes problèmes dans Mon espace" and "Navigation" in `problems`.
+class SpaceProblemsTest < ActionDispatch::IntegrationTest
+  test "my space lists my signed and anonymous problems, and nobody else's" do
+    signed = Problem.create!(user: users(:one), title: "Parking plein", description: "Plus aucune place libre le matin.",
+                             category: "premises", anonymous: false)
+    sign_in_as users(:one)
+
+    get space_path
+
+    assert_select "h2", "Mes problèmes"
+    assert_select ".problem-item__title" do |titles|
+      assert_equal [ signed.title, problems(:heating).title ], titles.map(&:text)
+    end
+    assert_select ".problem-item__title", text: problems(:vpn).title, count: 0
+  end
+
+  test "my space says so when I have published nothing" do
+    sign_in_as users(:three)
+
+    get space_path
+
+    assert_select ".page__empty", "Vous n'avez encore publié aucun problème."
+  end
+
+  test "every signed-in page has the navigation bar" do
+    sign_in_as users(:three)
+
+    [ problems_path, new_problem_path, problem_path(problems(:vpn)), space_path ].each do |path|
+      get path
+
+      assert_select "nav.navigation" do
+        assert_select "a[href=?]", problems_path, "Top"
+        assert_select "a[href=?]", problems_path(sort: "recent"), "Récents"
+        assert_select "a[href=?]", new_problem_path, "Dénoncer un problème"
+        assert_select "a[href=?]", space_path, "Mon espace"
+        assert_select "form[action=?] button", session_path, "Se déconnecter"
+      end
+    end
+  end
+
+  test "visitors do not get the navigation bar" do
+    [ root_path, new_session_path, sign_up_path ].each do |path|
+      get path
+
+      assert_select "nav.navigation", count: 0
+    end
   end
 end

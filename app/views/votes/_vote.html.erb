@@ -1,0 +1,17 @@
+<%# locals: (problem:, my_vote: nil) %>
+<div class="vote">
+  <% if problem.authored_by?(Current.user) %>
+    <span class="vote__score"><%= problem.score %></span>
+  <% else %>
+    <% [ [ 1, "up", "▲" ], [ -1, "down", "▼" ] ].each_with_index do |(value, name, symbol), index| %>
+      <% if my_vote == value %>
+        <%= button_to symbol, problem_vote_path(problem), method: :delete, class: "vote__button vote__button--active",
+                      title: t("votes.cancel"), aria: { label: t("votes.cancel"), pressed: true } %>
+      <% else %>
+        <%= button_to symbol, problem_vote_path(problem), method: :put, params: { value: value },
+                      class: "vote__button", title: t("votes.#{name}"), aria: { label: t("votes.#{name}") } %>
+      <% end %>
+      <% if index.zero? %><span class="vote__score"><%= problem.score %></span><% end %>
+    <% end %>
+  <% end %>
+</div>

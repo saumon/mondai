@@ -10,7 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_160032) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_164249) do
+  create_table "problems", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "title", null: false
+    t.text "description", null: false
+    t.string "category", null: false
+    t.boolean "anonymous", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_problems_on_created_at"
+    t.index ["user_id"], name: "index_problems_on_user_id"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
@@ -30,5 +42,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_160032) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  create_table "votes", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "problem_id", null: false
+    t.integer "value", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["problem_id"], name: "index_votes_on_problem_id"
+    t.index ["user_id", "problem_id"], name: "index_votes_on_user_id_and_problem_id", unique: true
+    t.index ["user_id"], name: "index_votes_on_user_id"
+    t.check_constraint "value IN (-1, 1)", name: "votes_value_is_plus_or_minus_one"
+  end
+
+  add_foreign_key "problems", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "votes", "problems"
+  add_foreign_key "votes", "users"
 end

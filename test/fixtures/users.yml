@@ -9,3 +9,8 @@ two:
   email_address: two@example.com
   pseudo: bob_2
   password_digest: <%= password_digest %>
+
+three:
+  email_address: three@example.com
+  pseudo: carol
+  password_digest: <%= password_digest %>

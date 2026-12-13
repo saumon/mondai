@@ -13,12 +13,12 @@ class SessionsTest < ActionDispatch::IntegrationTest
     assert_select "form[action=?]", session_path
   end
 
-  test "signing in with valid credentials opens a session and goes to the space" do
+  test "signing in with valid credentials opens a session and goes to the problems" do
     assert_difference "Session.count", 1 do
       post session_path, params: { email_address: @user.email_address, password: "password" }
     end
 
-    assert_redirected_to space_url
+    assert_redirected_to problems_url
   end
 
   test "the session cookie is signed and not readable by scripts" do

@@ -1,5 +1,4 @@
-.auth,
-.space {
+.auth {
   display: grid;
   grid-template-columns: minmax(0, 24rem);
   gap: 1.25rem;
@@ -9,15 +8,13 @@
   min-block-size: 100dvh;
   padding: 2rem;
 
-  .auth__title,
-  .space__title {
+  .auth__title {
     margin: 0;
     font-size: clamp(1.75rem, 5vw, 2.5rem);
     letter-spacing: -0.02em;
   }
 
-  .auth__alternative,
-  .space__welcome {
+  .auth__alternative {
     margin: 0;
     color: var(--color-muted);
   }

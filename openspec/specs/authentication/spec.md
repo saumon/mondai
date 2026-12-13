@@ -7,7 +7,7 @@ Permet à une personne de créer un compte Mondai, de se connecter et de se déc
 ## Requirements
 
 ### Requirement: Inscription
-L'application SHALL permettre à un visiteur de créer un compte depuis `/sign_up` en fournissant un pseudo, une adresse e-mail, un mot de passe et sa confirmation. Après une création réussie, l'utilisateur MUST être connecté automatiquement et redirigé vers `/space`.
+L'application SHALL permettre à un visiteur de créer un compte depuis `/sign_up` en fournissant un pseudo, une adresse e-mail, un mot de passe et sa confirmation. Après une création réussie, l'utilisateur MUST être connecté automatiquement et redirigé vers `/problems`.
 
 #### Scenario: Affichage du formulaire
 - **WHEN** un visiteur demande `GET /sign_up`
@@ -15,7 +15,7 @@ L'application SHALL permettre à un visiteur de créer un compte depuis `/sign_u
 
 #### Scenario: Inscription réussie
 - **WHEN** un visiteur soumet `POST /sign_up` avec un pseudo valide non utilisé, une adresse e-mail valide non utilisée, un mot de passe d'au moins 12 caractères et une confirmation identique
-- **THEN** un compte est créé, une session est ouverte pour ce compte et l'application redirige vers `/space`
+- **THEN** un compte est créé, une session est ouverte pour ce compte et l'application redirige vers `/problems`
 
 #### Scenario: Données invalides
 - **WHEN** un visiteur soumet `POST /sign_up` avec une adresse e-mail mal formée, un mot de passe trop court ou une confirmation différente
@@ -78,7 +78,7 @@ L'application SHALL exiger un mot de passe d'au moins 12 caractères et MUST ne 
 - **THEN** la base de données ne contient qu'une empreinte irréversible du mot de passe, jamais le mot de passe lui-même
 
 ### Requirement: Connexion
-L'application SHALL permettre à un utilisateur de se connecter depuis `/session/new` avec son adresse e-mail et son mot de passe. Après une connexion réussie, l'utilisateur MUST être redirigé vers `/space`.
+L'application SHALL permettre à un utilisateur de se connecter depuis `/session/new` avec son adresse e-mail et son mot de passe. Après une connexion réussie, l'utilisateur MUST être redirigé vers `/problems`.
 
 #### Scenario: Affichage du formulaire
 - **WHEN** un visiteur demande `GET /session/new`
@@ -86,7 +86,7 @@ L'application SHALL permettre à un utilisateur de se connecter depuis `/session
 
 #### Scenario: Connexion réussie
 - **WHEN** un visiteur soumet `POST /session` avec l'adresse e-mail et le mot de passe d'un compte existant
-- **THEN** une session est ouverte et l'application redirige vers `/space`
+- **THEN** une session est ouverte et l'application redirige vers `/problems`
 
 #### Scenario: Identifiants incorrects
 - **WHEN** un visiteur soumet `POST /session` avec un mot de passe erroné ou une adresse inconnue

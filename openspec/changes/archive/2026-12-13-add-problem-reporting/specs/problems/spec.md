@@ -1,0 +1,141 @@
+# Spec Delta
+
+## Purpose
+
+Permet aux salariés connectés de signaler les problèmes qu'ils rencontrent dans l'entreprise, en signant ou anonymement, et de consulter tous les problèmes signalés, classés par soutien ou par date.
+
+## ADDED Requirements
+
+### Requirement: Publication d'un problème
+L'application SHALL permettre à un utilisateur connecté de publier un problème depuis `/problems/new` en fournissant un titre, une description et une catégorie. Après une publication réussie, l'utilisateur MUST être redirigé vers la page de détail du problème.
+
+#### Scenario: Affichage du formulaire
+- **WHEN** un utilisateur connecté demande `GET /problems/new`
+- **THEN** l'application répond avec le statut 200 et un formulaire en français comportant un titre, une description, une liste de catégories et une case « Publier anonymement »
+
+#### Scenario: Publication réussie
+- **WHEN** un utilisateur connecté soumet `POST /problems` avec un titre, une description et une catégorie valides
+- **THEN** un problème est créé, associé à son auteur, et l'application redirige vers sa page de détail
+
+#### Scenario: Visiteur non connecté
+- **WHEN** un visiteur non connecté demande `/problems/new` ou soumet `POST /problems`
+- **THEN** l'application le redirige vers `/session/new` sans créer de problème
+
+### Requirement: Contenu d'un problème
+Un problème SHALL avoir un titre de 5 à 120 caractères, une description de 10 à 5 000 caractères en texte brut et une catégorie. Les espaces autour du titre et de la description MUST être retirés avant la validation.
+
+#### Scenario: Champ manquant
+- **WHEN** un utilisateur soumet `POST /problems` sans titre, sans description ou sans catégorie
+- **THEN** aucun problème n'est créé, le formulaire est réaffiché avec le statut 422 et un message en français pour chaque champ manquant
+
+#### Scenario: Longueur invalide
+- **WHEN** un utilisateur soumet un titre de moins de 5 ou de plus de 120 caractères, ou une description de moins de 10 ou de plus de 5 000 caractères
+- **THEN** aucun problème n'est créé et un message en français indique la longueur attendue
+
+#### Scenario: Texte brut
+- **WHEN** une description contenant du HTML ou des retours à la ligne est affichée
+- **THEN** le HTML est affiché comme du texte, sans être interprété, et les retours à la ligne sont conservés
+
+### Requirement: Catégories
+L'application SHALL proposer une liste fixe de catégories : Organisation et processus ; Communication et management ; Charge de travail et effectifs ; Moyens et outils ; Locaux et environnement de travail ; Santé, sécurité et conditions de travail ; Formation et évolution ; Rémunération et avantages ; Autre.
+
+#### Scenario: Liste proposée
+- **WHEN** un utilisateur ouvre le formulaire de publication
+- **THEN** il peut choisir parmi ces neuf catégories, dans cet ordre, avec leurs libellés en français
+
+#### Scenario: Catégorie inconnue
+- **WHEN** un utilisateur soumet `POST /problems` avec une catégorie absente de la liste
+- **THEN** aucun problème n'est créé et un message en français indique que la catégorie n'est pas valide
+
+### Requirement: Publication anonyme ou signée
+L'auteur SHALL choisir à la publication s'il signe de son pseudo ou s'il publie anonymement ; l'option anonyme MUST être cochée par défaut. Ce choix ne peut plus être changé. L'auteur reste enregistré, mais un problème anonyme ne MUST jamais révéler son auteur aux autres utilisateurs.
+
+#### Scenario: Problème anonyme vu par un autre utilisateur
+- **WHEN** un utilisateur consulte la liste ou le détail d'un problème publié anonymement par quelqu'un d'autre
+- **THEN** l'auteur est affiché comme « Un salarié », et ni son pseudo ni son adresse e-mail n'apparaissent dans la page
+
+#### Scenario: Problème signé
+- **WHEN** un utilisateur consulte un problème publié sans l'option anonyme
+- **THEN** le pseudo de l'auteur est affiché, jamais son adresse e-mail
+
+#### Scenario: Problème vu par son auteur
+- **WHEN** l'auteur consulte l'un de ses propres problèmes
+- **THEN** l'auteur est affiché comme « Vous », avec la mention « publié anonymement » si c'est le cas
+
+#### Scenario: Option par défaut
+- **WHEN** un utilisateur ouvre le formulaire de publication
+- **THEN** la case « Publier anonymement » est cochée
+
+### Requirement: Pas de modification ni de suppression
+L'application SHALL refuser toute modification ou suppression d'un problème après sa publication, y compris par son auteur.
+
+#### Scenario: Aucune action disponible
+- **WHEN** l'auteur consulte la page de détail de son problème
+- **THEN** la page ne propose ni modification ni suppression, et aucune route ne permet de modifier ou de supprimer un problème
+
+### Requirement: Liste Top
+L'application SHALL afficher sur `/problems` tous les problèmes, classés par score décroissant, puis du plus récent au plus ancien à score égal. Chaque élément MUST montrer le titre, la catégorie, l'auteur, la date de publication, le score et les nombres de votes pour et contre.
+
+#### Scenario: Ordre du Top
+- **WHEN** un utilisateur connecté demande `GET /problems` alors qu'il existe des problèmes de scores +5, 0 et −2
+- **THEN** ils sont listés dans l'ordre +5, 0, −2
+
+#### Scenario: Égalité de score
+- **WHEN** deux problèmes ont le même score
+- **THEN** le plus récemment publié est listé en premier
+
+#### Scenario: Score négatif
+- **WHEN** un problème a un score négatif
+- **THEN** il reste listé, en bas du classement
+
+#### Scenario: Aucun problème
+- **WHEN** un utilisateur connecté demande `/problems` alors qu'aucun problème n'existe
+- **THEN** la page indique en français qu'aucun problème n'a encore été signalé et propose d'en dénoncer un
+
+#### Scenario: Visiteur non connecté
+- **WHEN** un visiteur non connecté demande `/problems`
+- **THEN** l'application le redirige vers `/session/new`
+
+### Requirement: Liste Récents
+L'application SHALL afficher sur `/problems?sort=recent` tous les problèmes, du plus récent au plus ancien, avec les mêmes informations que la liste Top.
+
+#### Scenario: Ordre des Récents
+- **WHEN** un utilisateur connecté demande `GET /problems?sort=recent`
+- **THEN** les problèmes sont listés du plus récemment publié au plus ancien, quel que soit leur score
+
+#### Scenario: Tri inconnu
+- **WHEN** un utilisateur demande `/problems` avec une valeur de `sort` autre que `recent`
+- **THEN** la liste Top est affichée
+
+### Requirement: Détail d'un problème
+L'application SHALL afficher sur `/problems/:id` le titre, la description complète, la catégorie, l'auteur, la date de publication, le score et les nombres de votes pour et contre d'un problème, aux seuls utilisateurs connectés.
+
+#### Scenario: Consultation
+- **WHEN** un utilisateur connecté demande `GET /problems/:id` pour un problème existant
+- **THEN** l'application répond avec le statut 200 et affiche toutes ces informations en français, la date à l'heure de Paris
+
+#### Scenario: Problème inexistant
+- **WHEN** un utilisateur connecté demande `/problems/:id` pour un identifiant qui n'existe pas
+- **THEN** l'application répond avec le statut 404
+
+### Requirement: Mes problèmes dans Mon espace
+L'application SHALL lister sur `/space` les problèmes publiés par l'utilisateur connecté, y compris ceux publiés anonymement, du plus récent au plus ancien, avec un lien vers leur détail.
+
+#### Scenario: Problèmes de l'utilisateur
+- **WHEN** un utilisateur connecté qui a publié un problème signé et un problème anonyme demande `/space`
+- **THEN** les deux problèmes sont listés, et aucun problème d'un autre utilisateur ne l'est
+
+#### Scenario: Aucun problème publié
+- **WHEN** un utilisateur connecté qui n'a rien publié demande `/space`
+- **THEN** la page indique en français qu'il n'a encore publié aucun problème
+
+### Requirement: Navigation
+Toute page servie à un utilisateur connecté SHALL comporter une barre de navigation en français donnant accès au Top, aux Récents, à la publication d'un problème, à Mon espace et à la déconnexion.
+
+#### Scenario: Barre de navigation
+- **WHEN** un utilisateur connecté affiche une page de l'application
+- **THEN** la page contient des liens « Top » vers `/problems`, « Récents » vers `/problems?sort=recent`, « Dénoncer un problème » vers `/problems/new`, « Mon espace » vers `/space`, et un bouton « Se déconnecter »
+
+#### Scenario: Visiteur
+- **WHEN** un visiteur non connecté affiche la page d'accueil ou un formulaire d'authentification
+- **THEN** la barre de navigation n'est pas affichée

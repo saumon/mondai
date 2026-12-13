@@ -1,7 +1,17 @@
 <% content_for :title, t(".title") %>
 
-<main class="space">
-  <h1 class="space__title"><%= t(".title") %></h1>
-  <p class="space__welcome"><%= t(".signed_in_as", pseudo: @user.pseudo) %></p>
-  <%= button_to t(".sign_out"), session_path, method: :delete, class: "button" %>
+<main class="page">
+  <h1 class="page__title"><%= t(".title") %></h1>
+  <p class="page__lead"><%= t(".signed_in_as", pseudo: @user.pseudo) %></p>
+
+  <h2 class="page__subtitle"><%= t(".my_problems") %></h2>
+  <% if @problems.any? %>
+    <div class="problem-list">
+      <% @problems.each do |problem| %>
+        <%= render "problems/problem", problem: %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="page__empty"><%= t(".no_problems") %></p>
+  <% end %>
 </main>

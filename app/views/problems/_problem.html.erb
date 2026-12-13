@@ -1,0 +1,8 @@
+<%# locals: (problem:, my_vote: nil) %>
+<article class="problem-item">
+  <%= render "votes/vote", problem:, my_vote: %>
+  <div class="problem-item__body">
+    <h2 class="problem-item__title"><%= link_to problem.title, problem %></h2>
+    <%= render "problems/meta", problem: %>
+  </div>
+</article>

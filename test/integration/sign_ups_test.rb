@@ -19,12 +19,12 @@ class SignUpsTest < ActionDispatch::IntegrationTest
     assert_select "input[name=?]", "user[pseudo]"
   end
 
-  test "a valid sign-up creates the account, signs in and goes to the space" do
+  test "a valid sign-up creates the account, signs in and goes to the problems" do
     assert_difference [ "User.count", "Session.count" ], 1 do
       sign_up
     end
 
-    assert_redirected_to space_path
+    assert_redirected_to problems_path
     assert_equal "new@example.com", User.last.email_address
     assert_equal "newbie", User.last.pseudo
     follow_redirect!
@@ -98,7 +98,7 @@ class SignUpsTest < ActionDispatch::IntegrationTest
   test "spaces around the pseudo are removed" do
     sign_up(pseudo: "  alice_01  ")
 
-    assert_redirected_to space_path
+    assert_redirected_to problems_path
     assert_equal "alice_01", User.find_by!(email_address: "new@example.com").pseudo
   end
 
@@ -122,7 +122,7 @@ class SignUpsTest < ActionDispatch::IntegrationTest
 
   test "two sign-ups with different emails but the same pseudo: only the first succeeds" do
     sign_up(pseudo: "twin", email_address: "first@example.com")
-    assert_redirected_to space_path
+    assert_redirected_to problems_path
 
     assert_no_difference "User.count" do
       sign_up(pseudo: "twin", email_address: "second@example.com")

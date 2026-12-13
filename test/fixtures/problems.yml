@@ -1,0 +1,16 @@
+# `heating` is anonymous (by Alice), `vpn` is signed (by bob_2).
+heating:
+  user: one
+  title: Chauffage en panne au bâtiment B
+  description: Le chauffage du bâtiment B ne fonctionne plus depuis deux semaines.
+  category: premises
+  anonymous: true
+  created_at: <%= 3.days.ago %>
+
+vpn:
+  user: two
+  title: VPN trop lent le matin
+  description: Le VPN est inutilisable entre 9 h et 10 h, impossible de travailler.
+  category: resources
+  anonymous: false
+  created_at: <%= 1.day.ago %>

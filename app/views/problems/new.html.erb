@@ -1,0 +1,38 @@
+<% content_for :title, t(".title") %>
+
+<main class="page">
+  <h1 class="page__title"><%= t(".title") %></h1>
+
+  <%= form_with model: @problem, class: "form form--wide" do |form| %>
+    <% if @problem.errors.any? %>
+      <ul class="form__errors" role="alert">
+        <% @problem.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="form__field">
+      <%= form.label :title %>
+      <%= form.text_field :title, required: true, autofocus: true, minlength: 5, maxlength: 120 %>
+    </div>
+
+    <div class="form__field">
+      <%= form.label :category %>
+      <%= form.select :category, category_options, { include_blank: t(".choose_category") }, required: true %>
+    </div>
+
+    <div class="form__field">
+      <%= form.label :description %>
+      <%= form.text_area :description, required: true, rows: 8, minlength: 10, maxlength: 5000 %>
+    </div>
+
+    <div class="form__field form__field--checkbox">
+      <%= form.check_box :anonymous %>
+      <%= form.label :anonymous %>
+      <small class="form__hint"><%= t(".anonymous_hint") %></small>
+    </div>
+
+    <%= form.submit t(".submit"), class: "button" %>
+  <% end %>
+</main>

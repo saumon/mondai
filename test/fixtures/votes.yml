@@ -1,0 +1,10 @@
+# `heating` (by one): +1 from two. `vpn` (by two): -1 from one.
+two_up_heating:
+  user: two
+  problem: heating
+  value: 1
+
+one_down_vpn:
+  user: one
+  problem: vpn
+  value: -1

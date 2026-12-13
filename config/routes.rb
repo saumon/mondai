@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   resource :session, only: %i[new create destroy]
   resource :sign_up, only: %i[show create]
   resource :space, only: :show
+  resources :problems, only: %i[index show new create] do
+    resource :vote, only: %i[update destroy]
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

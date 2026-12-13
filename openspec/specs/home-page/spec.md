@@ -7,7 +7,7 @@ Fournit la page servie à la racine du site Mondai : le point d'entrée des visi
 ## Requirements
 
 ### Requirement: Page d'accueil à la racine
-L'application SHALL répondre à une requête sur la racine du site (`/`) par une page d'accueil en français, sans exiger d'authentification. Cette page propose aux visiteurs de se connecter ou de s'inscrire. Un utilisateur déjà connecté MUST être redirigé vers `/space` au lieu de la voir.
+L'application SHALL répondre à une requête sur la racine du site (`/`) par une page d'accueil en français, sans exiger d'authentification. Cette page propose aux visiteurs de se connecter ou de s'inscrire. Un utilisateur déjà connecté MUST être redirigé vers `/problems` au lieu de la voir.
 
 #### Scenario: Visite de la racine
 - **WHEN** un visiteur non authentifié demande `/`
@@ -19,7 +19,7 @@ L'application SHALL répondre à une requête sur la racine du site (`/`) par un
 
 #### Scenario: Visite de la racine par un utilisateur connecté
 - **WHEN** un utilisateur connecté demande `/`
-- **THEN** l'application le redirige vers `/space`
+- **THEN** l'application le redirige vers `/problems`
 
 ### Requirement: Point de contrôle de santé
 L'application SHALL exposer un point de contrôle de santé qui indique si elle a démarré correctement, pour le proxy de déploiement et la supervision.

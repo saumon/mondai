@@ -18,12 +18,12 @@ class HomePageTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", sign_up_path, "S'inscrire"
   end
 
-  test "a signed-in user is redirected from the root to the space" do
+  test "a signed-in user is redirected from the root to the problems" do
     sign_in_as users(:one)
 
     get root_path
 
-    assert_redirected_to space_path
+    assert_redirected_to problems_path
   end
 
   test "asking for another locale still answers in French" do

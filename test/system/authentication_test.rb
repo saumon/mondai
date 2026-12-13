@@ -26,8 +26,8 @@ class AuthenticationTest < ApplicationSystemTestCase
     fill_in "Confirmation du mot de passe", with: PASSWORD
     click_on "Créer mon compte"
 
-    assert_text "Connecté en tant que alice_01."
-    assert_current_path space_path
+    assert_selector "h1", text: "Top des problèmes"
+    assert_current_path problems_path
 
     click_on "Se déconnecter"
 
@@ -40,19 +40,19 @@ class AuthenticationTest < ApplicationSystemTestCase
     assert_current_path new_session_path
     sign_in "alice@example.com", PASSWORD
 
-    assert_selector "h1", text: "Mon espace"
-    assert_current_path space_path
+    assert_selector "h1", text: "Top des problèmes"
+    assert_current_path problems_path
   end
 
-  test "a signed-in user going to the root lands on the space" do
+  test "a signed-in user going to the root lands on the problems" do
     visit new_session_path
     sign_in users(:one).email_address, "password"
-    assert_selector "h1", text: "Mon espace"
+    assert_selector "h1", text: "Top des problèmes"
 
     visit root_path
 
-    assert_selector "h1", text: "Mon espace"
-    assert_current_path space_path
+    assert_selector "h1", text: "Top des problèmes"
+    assert_current_path problems_path
   end
 
   test "a visitor asking for the space is sent to sign in, then back to it" do

@@ -1,0 +1,12 @@
+<% content_for :title, @problem.title %>
+
+<main class="page">
+  <article class="problem-detail">
+    <%= render "votes/vote", problem: @problem, my_vote: @my_votes[@problem.id] %>
+    <div class="problem-detail__body">
+      <h1 class="page__title"><%= @problem.title %></h1>
+      <%= render "problems/meta", problem: @problem %>
+      <p class="problem-detail__description"><%= @problem.description %></p>
+    </div>
+  </article>
+</main>
