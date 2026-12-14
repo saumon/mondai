@@ -116,6 +116,30 @@ fr:
       new_problem_short: "Dénoncer"
       space: "Mon espace"
       sign_out: "Se déconnecter"
+  comments:
+    rate_limited: "Trop de commentaires en peu de temps. Réessayez dans une minute."
+    count:
+      zero: "Aucun commentaire"
+      one: "%{count} commentaire"
+      other: "%{count} commentaires"
+    toasts:
+      published: "Commentaire publié."
+    discussion:
+      title: "Discussion"
+      empty: "Aucune discussion n'a encore commencé. Lancez-la ci-dessous."
+    form:
+      label: "Votre commentaire"
+      reply_label: "Votre réponse à %{author}"
+      placeholder: "Témoignez, précisez, proposez une piste…"
+      signed_hint: "Votre commentaire sera signé de votre pseudo."
+      anonymous_author_hint: "Vous avez publié ce problème anonymement : commenter ne révèle pas que vous en êtes l'auteur, sauf si vous l'écrivez vous-même."
+      submit: "Commenter"
+      reply_submit: "Répondre"
+    comment:
+      author_badge: "Auteur"
+      in_reply_to: "en réponse à %{author}"
+    reply:
+      toggle: "Répondre"
   votes:
     up: "Soutenir ce problème"
     down: "Contester ce problème"
@@ -129,6 +153,7 @@ fr:
     formats:
       problem: "%-d %b %Y"
       brush: "%-m.%-d"
+      comment: "%-d %b %Y à %H:%M"
   problems:
     rank: "Rang %{rank}"
     rank_number: "%{rank}."
@@ -181,6 +206,9 @@ fr:
       other: "Autre"
   activerecord:
     attributes:
+      comment:
+        body: "Commentaire"
+        parent: "Commentaire d'origine"
       vote:
         value: "Vote"
       problem:
@@ -197,6 +225,10 @@ fr:
         password_confirmation: "Confirmation du mot de passe"
     errors:
       models:
+        comment:
+          attributes:
+            parent:
+              other_problem: "n'appartient pas à ce problème"
         problem:
           attributes:
             category:

@@ -7,6 +7,8 @@ class Problem < ApplicationRecord
 
   belongs_to :user
   has_many :votes, dependent: :destroy
+  # One statement removes the whole thread, whatever the order of its replies.
+  has_many :comments, dependent: :delete_all
 
   enum :category, CATEGORIES.index_by(&:itself), validate: true
 
@@ -26,8 +28,13 @@ class Problem < ApplicationRecord
               "COUNT(CASE WHEN votes.value = -1 THEN 1 END) AS downvotes_count")
       .group("problems.id")
   }
-  scope :top, -> { with_scores.order("score DESC", created_at: :desc, id: :desc) }
-  scope :recent, -> { with_scores.order(created_at: :desc, id: :desc) }
+  # Adds `comments_count`, replies included. A subquery and not a join: joining
+  # the comments would repeat the vote rows and inflate the scores above.
+  scope :with_comments_count, -> {
+    select("(SELECT COUNT(*) FROM comments WHERE comments.problem_id = problems.id) AS comments_count")
+  }
+  scope :top, -> { with_scores.with_comments_count.order("score DESC", created_at: :desc, id: :desc) }
+  scope :recent, -> { with_scores.with_comments_count.order(created_at: :desc, id: :desc) }
 
   def authored_by?(user)
     user_id == user&.id

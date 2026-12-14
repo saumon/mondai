@@ -10,7 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_150000) do
+  create_table "comments", force: :cascade do |t|
+    t.integer "problem_id", null: false
+    t.integer "user_id", null: false
+    t.integer "parent_id"
+    t.integer "depth", default: 0, null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["parent_id"], name: "index_comments_on_parent_id"
+    t.index ["problem_id", "created_at"], name: "index_comments_on_problem_id_and_created_at"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
   create_table "problems", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "title", null: false
@@ -62,6 +75,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
     t.check_constraint "value IN (-1, 1)", name: "votes_value_is_plus_or_minus_one"
   end
 
+  add_foreign_key "comments", "comments", column: "parent_id"
+  add_foreign_key "comments", "problems"
+  add_foreign_key "comments", "users"
   add_foreign_key "problems", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "votes", "problems"

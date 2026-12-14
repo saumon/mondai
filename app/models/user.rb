@@ -3,6 +3,9 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :problems, dependent: :destroy
   has_many :votes, dependent: :destroy
+  # No `dependent`: deleting a comment would orphan the replies of others.
+  # Accounts are never deleted; the foreign key refuses it if one ever is.
+  has_many :comments
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :pseudo, with: ->(p) { p.strip }

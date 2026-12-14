@@ -1,0 +1,14 @@
+<% parent = @comment.parent %>
+<%= turbo_stream.append (parent ? dom_id(parent, :replies) : dom_id(@problem, :comments)), partial: "comments/comment",
+                        locals: { comment: @comment, problem: @problem, parent: } %>
+<%= turbo_stream.replace dom_id(@problem, :comments_count), partial: "comments/count",
+                         locals: { problem: @problem, count: @comments_count } %>
+<%= turbo_stream.remove dom_id(@problem, :discussion_empty) %>
+<% if parent %>
+  <%# Closed again, and empty. %>
+  <%= turbo_stream.replace dom_id(parent, :reply), partial: "comments/reply", locals: { problem: @problem, parent: } %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@problem, :comment_form), partial: "comments/form",
+                           locals: { problem: @problem, comment: Comment.new } %>
+<% end %>
+<%= turbo_stream.append "toasts", partial: "shared/toast", locals: { message: t("comments.toasts.published") } %>

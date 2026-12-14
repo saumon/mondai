@@ -8,6 +8,8 @@ class ProblemsController < ApplicationController
   def show
     @problem = Problem.with_scores.includes(:user).find(params[:id])
     @my_votes = my_votes_on([ @problem ])
+    # The whole thread in one query, shown as a tree by the views.
+    @comments = @problem.comments.includes(:user).order(:created_at, :id).group_by(&:parent_id)
   end
 
   def new

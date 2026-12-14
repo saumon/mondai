@@ -75,7 +75,7 @@ L'application MUST ne jamais révéler à un utilisateur qui a voté sur un prob
 
 #### Scenario: Votants non affichés
 - **WHEN** un utilisateur consulte un problème ayant reçu des votes
-- **THEN** la page ne contient ni le pseudo ni l'adresse e-mail d'aucun votant, seulement les totaux
+- **THEN** la page ne contient l'adresse e-mail d'aucun votant, ne montre que les totaux, et le pseudo d'un votant n'y apparaît que sur les commentaires qu'il a lui-même publiés dans le fil, sans aucune indication de son vote
 
 ### Requirement: Vote sans rechargement de page
 Lorsque le navigateur le permet, un vote, un changement de vote ou une annulation SHALL mettre à jour le problème concerné (boutons, score, nombres de votes pour et contre) sans recharger la page ni changer la position de lecture, et MUST afficher un message de confirmation en français, annoncé aux technologies d'assistance puis masqué automatiquement. Sans JavaScript, le vote MUST continuer de fonctionner par rechargement de la page.

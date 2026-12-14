@@ -16,7 +16,8 @@
         <% end %>
         <h2 class="problem-item__title"><%= link_to problem.title, problem %></h2>
       </div>
-      <%= render "problems/meta", problem:, date_format: :problem %>
+      <%# Mon espace lists problems without their comment count: no bubble there. %>
+      <%= render "problems/meta", problem:, date_format: :problem, bubble: problem.has_attribute?(:comments_count) %>
     </div>
     <%= render "votes/vote", problem:, my_vote: %>
   </article>

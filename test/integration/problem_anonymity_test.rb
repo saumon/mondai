@@ -12,9 +12,25 @@ class ProblemAnonymityTest < ActionDispatch::IntegrationTest
       assert_select ".problem-item, .problem-detail", text: /Chauffage en panne/ do
         assert_select ".problem-meta__author", "Un salarié"
       end
-      assert_no_match(/Alice/i, response.body, "pseudo leaked on #{path}")
+      # Alice's own signed reply in the thread (with its reply form) is the only
+      # place her pseudo may appear.
+      document = Nokogiri::HTML(response.body)
+      document.css(".comment__card").each { |card| card.remove if card.at_css(".comment__author").text == "Alice" }
+      assert_no_match(/Alice/i, document.to_html, "pseudo leaked on #{path}")
       assert_no_match(/one@example\.com/, response.body, "email leaked on #{path}")
     end
+  end
+
+  test "the anonymous author's comment is signed but never marked as the problem's author" do
+    sign_in_as users(:two)
+
+    get problem_path(problems(:heating))
+
+    assert_select "##{ActionView::RecordIdentifier.dom_id(comments(:heating_author_reply))}" do
+      assert_select ".comment__author", "Alice"
+      assert_select ".comment__badge", count: 0
+    end
+    assert_select ".comment__badge", count: 0
   end
 
   test "a signed problem shows the author's pseudo, never the email" do

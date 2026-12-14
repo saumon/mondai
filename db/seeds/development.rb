@@ -44,7 +44,7 @@ PROBLEMS = [
     "Le planning des congés d'été n'est toujours pas validé, impossible de réserver quoi que ce soit.", 0, 0 ]
 ].freeze
 
-PROBLEMS.each do |pseudo, anonymous, category, days_ago, title, description, upvotes, downvotes|
+problems = PROBLEMS.to_h do |pseudo, anonymous, category, days_ago, title, description, upvotes, downvotes|
   author = users.fetch(pseudo)
   problem = Problem.find_or_initialize_by(user: author, title:)
   problem.update!(anonymous:, category:, description:, created_at: days_ago.days.ago)
@@ -58,7 +58,95 @@ PROBLEMS.each do |pseudo, anonymous, category, days_ago, title, description, upv
 
     problem.votes.find_or_initialize_by(user: voter).update!(value:)
   end
+
+  [ title, problem ]
 end
 
-puts "Seeds de développement : #{User.count} utilisateurs, #{Problem.count} problèmes, #{Vote.count} votes."
+# Discussion threads, by problem title. Each comment is
+# [author, hours after its parent (or after the problem), text, replies].
+# Problems missing from this list keep no thread, and show no bubble.
+THREADS = {
+  # Deep thread (six reply levels); alice, the anonymous author, takes part
+  # under her pseudo and must never be marked as the author.
+  "Chauffage en panne au bâtiment B" => [
+    [ "bruno", 5, "Même chose au 3e étage. On travaille en manteau depuis lundi.", [
+      [ "chloe", 2, "Quelqu'un a ouvert un ticket aux services généraux ?", [
+        [ "david", 1, "Oui, ticket ouvert il y a dix jours. Toujours « en cours d'analyse ».", [
+          [ "alice", 3, "Je les ai relancés hier : la pièce de la chaudière est en commande.", [
+            [ "emma", 4, "En commande depuis quand ? On nous a déjà fait le coup l'hiver dernier.", [
+              [ "alice", 2, "Ils parlent de trois semaines.\nD'ici là, des radiateurs d'appoint doivent arriver.", [
+                [ "farid", 6, "Attention aux radiateurs d'appoint sur les vieilles multiprises, c'est comme ça qu'on a eu le court-circuit en 2023.", [] ]
+              ] ]
+            ] ]
+          ] ]
+        ] ],
+        [ "gaelle", 4, "Le ticket ne suffit pas : il faut que le CSE soit saisi, c'est une question de conditions de travail.", [] ]
+      ] ]
+    ] ],
+    [ "hugo", 30, "Est-ce qu'on peut au moins télétravailler les jours les plus froids ?", [
+      [ "ines", 1, "Mon manager a accepté, demandez au vôtre.", [] ]
+    ] ]
+  ],
+  # Signed problem: bruno's replies carry the « Auteur » badge.
+  "VPN inutilisable le matin" => [
+    [ "julien", 3, "Pareil côté support : on perd la connexion pendant les appels clients.", [
+      [ "bruno", 2, "Merci. Si vous pouvez noter les heures exactes des coupures, je les transmets à la DSI.", [
+        [ "julien", 20, "9 h 12, 9 h 17, 9 h 31 et 9 h 46 ce matin.", [] ]
+      ] ]
+    ] ],
+    [ "emma", 26, "Le problème vient peut-être de la mise à jour du client VPN de la semaine dernière.", [
+      [ "bruno", 1, "Bonne piste, c'est la date à laquelle ça a commencé pour moi aussi.", [] ]
+    ] ]
+  ],
+  # Root comments without any reply.
+  "Départs non remplacés au service client" => [
+    [ "alice", 6, "Les recrutements sont gelés dans tout le groupe depuis l'été.", [] ],
+    [ "hugo", 30, "Chez nous aussi, et les intérimaires ne restent pas plus de deux semaines.", [] ],
+    [ "ines", 52, "Est-ce que quelqu'un sait si le gel est officiel ? Rien n'a été annoncé.", [] ]
+  ],
+  "Décisions annoncées sans explication" => [
+    [ "farid", 8, "Une réunion de questions-réponses après chaque annonce suffirait.", [
+      [ "gaelle", 3, "Ou au moins une adresse pour envoyer nos questions.", [] ],
+      [ "julien", 12, "Il y en avait une, mais personne n'y répondait.", [] ]
+    ] ]
+  ],
+  # Signed problem with a single comment from its author.
+  "Trop de validations pour une simple commande" => [
+    [ "emma", 48, "Précision : la règle vaut même pour les achats sous le seuil de 50 € prévu par la procédure.", [] ]
+  ],
+  "Sortie de secours encombrée" => [
+    [ "david", 4, "J'ai pris une photo ce matin, c'est toujours le cas.", [
+      [ "chloe", 2, "Il faudrait prévenir le responsable sécurité directement, c'est urgent.", [
+        [ "david", 1, "Fait. Il passe cet après-midi.", [] ]
+      ] ]
+    ] ]
+  ],
+  # Single comment, no reply.
+  "Aucune formation sur le nouveau logiciel" => [
+    [ "hugo", 10, "Il existe des tutoriels de l'éditeur, mais uniquement en anglais.", [] ]
+  ],
+  "Primes d'astreinte payées avec deux mois de retard" => [
+    [ "julien", 5, "Même chose pour les heures supplémentaires de décembre.", [
+      [ "alice", 7, "La paie dit que les relevés arrivent trop tard des managers.", [] ]
+    ] ],
+    [ "bruno", 26, "Le retard est-il au moins rattrapé sur la paie suivante ?", [] ]
+  ]
+}.freeze
+
+seed_thread = lambda do |problem, nodes, parent: nil|
+  nodes.flat_map do |pseudo, hours, body, replies|
+    comment = problem.comments.find_or_initialize_by(user: users.fetch(pseudo), parent:, body:)
+    comment.update!(created_at: (parent || problem).created_at + hours.hours)
+    [ comment.id, *seed_thread.call(problem, replies, parent: comment) ]
+  end
+end
+
+problems.each do |title, problem|
+  kept = seed_thread.call(problem, THREADS.fetch(title, []))
+  # Back to the seeded thread: one statement, whatever the order of replies.
+  problem.comments.where.not(id: kept).delete_all
+end
+
+puts "Seeds de développement : #{User.count} utilisateurs, #{Problem.count} problèmes, #{Vote.count} votes, " \
+     "#{Comment.count} commentaires dans #{Comment.distinct.count(:problem_id)} fils."
 puts "Mot de passe de tous les comptes : #{PASSWORD} (par exemple alice@example.com)."

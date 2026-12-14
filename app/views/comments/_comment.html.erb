@@ -1,0 +1,23 @@
+<%# locals: (comment:, problem:, parent: nil, comments: {}) %>
+<%# The DOM stays a true tree: replies go in the <ol> of their parent. Only the
+    stylesheet stops shifting them to the right after three levels. %>
+<li class="comment" id="<%= dom_id(comment) %>">
+  <article class="comment__card">
+    <p class="comment__meta">
+      <span class="comment__author"><%= comment_author(comment) %></span>
+      <% if comment_by_problem_author?(comment, problem) %>
+        <span class="comment__badge"><%= t(".author_badge") %></span>
+      <% end %>
+      <time class="comment__date" datetime="<%= comment.created_at.iso8601 %>"><%= l(comment.created_at, format: :comment) %></time>
+    </p>
+    <% if parent && comment.depth >= 4 %>
+      <p class="comment__context"><%= t(".in_reply_to", author: comment_author(parent)) %></p>
+    <% end %>
+    <p class="comment__body"><%= comment.body %></p>
+    <%= render "comments/reply", problem:, parent: comment %>
+  </article>
+  <ol class="comments comments--replies" id="<%= dom_id(comment, :replies) %>">
+    <%= render partial: "comments/comment", collection: comments.fetch(comment.id, []), as: :comment,
+               locals: { problem:, parent: comment, comments: } %>
+  </ol>
+</li>

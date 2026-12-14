@@ -1,0 +1,12 @@
+<%# The form comes back with the text typed and the errors. A reply whose
+    parent is not on this problem has no form to go back to: the message is enough. %>
+<% parent = @comment.parent if @comment.parent&.problem_id == @problem.id %>
+<% if parent %>
+  <%= turbo_stream.replace dom_id(parent, :reply), partial: "comments/reply",
+                           locals: { problem: @problem, parent:, comment: @comment, open: true } %>
+<% elsif @comment.parent_id.nil? %>
+  <%= turbo_stream.replace dom_id(@problem, :comment_form), partial: "comments/form",
+                           locals: { problem: @problem, comment: @comment } %>
+<% end %>
+<%= turbo_stream.append "toasts", partial: "shared/toast",
+                        locals: { message: @comment.errors.full_messages.to_sentence, kind: "alert" } %>

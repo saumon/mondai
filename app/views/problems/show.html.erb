@@ -16,4 +16,6 @@
     </div>
     <%= render "votes/vote", problem: @problem, my_vote: @my_votes[@problem.id] %>
   </article>
+
+  <%= render "comments/discussion", problem: @problem, comments: @comments %>
 </main>

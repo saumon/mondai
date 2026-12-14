@@ -145,6 +145,11 @@ class VotesTest < ActionDispatch::IntegrationTest
 
     get problem_path(problems(:heating))
 
-    assert_no_match(/bob_2|two@example\.com/, response.body)
+    # bob_2 voted and also commented: their signed comments are the only place
+    # their pseudo may appear, and nothing there tells their vote.
+    document = Nokogiri::HTML(response.body)
+    document.css(".comment__card").each { |card| card.remove if card.at_css(".comment__author").text == "bob_2" }
+    assert_no_match(/bob_2|two@example\.com/, document.to_html)
+    assert_select ".comment [class*=vote]", count: 0
   end
 end

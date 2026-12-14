@@ -1,0 +1,33 @@
+<%# locals: (problem:, comment:, parent: nil) %>
+<%# One form per comment on the page: every id is derived from the form's own. %>
+<% id = parent ? dom_id(parent, :reply_form) : dom_id(problem, :comment_form) %>
+<%= form_with model: comment, url: problem_comments_path(problem), id:,
+              class: [ "form", "comment-form", ("comment-form--reply" if parent) ] do |form| %>
+  <% if comment.errors.any? %>
+    <ul class="form__errors" role="alert">
+      <% comment.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= form.hidden_field :parent_id, value: parent.id, id: nil if parent %>
+  <div class="form__field">
+    <%= form.label :body, (parent ? t("comments.form.reply_label", author: comment_author(parent)) : t("comments.form.label")),
+                   for: "#{id}_body" %>
+    <div class="form__control">
+      <%= form.text_area :body, id: "#{id}_body", required: true, maxlength: Comment::MAX_LENGTH, rows: (parent ? 3 : 4),
+                         placeholder: t("comments.form.placeholder"),
+                         aria: { describedby: "#{id}_hint", invalid: (true if comment.errors.any?) } %>
+    </div>
+    <p class="form__hint" id="<%= id %>_hint">
+      <%= t("comments.form.signed_hint") %>
+      <% if comment_anonymity_notice?(problem) %>
+        <%= t("comments.form.anonymous_author_hint") %>
+      <% end %>
+    </p>
+  </div>
+  <div class="form__actions">
+    <%= form.button (parent ? t("comments.form.reply_submit") : t("comments.form.submit")), class: "button button--seal" %>
+  </div>
+<% end %>

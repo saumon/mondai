@@ -1,0 +1,19 @@
+<%# locals: (problem:, comments:) %>
+<%# comments: the problem's comments grouped by parent id, oldest first (`nil` for root comments). %>
+<section class="discussion" id="discussion" aria-labelledby="discussion_title">
+  <header class="discussion__header">
+    <h2 class="discussion__title" id="discussion_title"><%= t("comments.discussion.title") %></h2>
+    <%= render "comments/count", problem:, count: comments.values.sum(&:size) %>
+  </header>
+
+  <% if comments.empty? %>
+    <p class="discussion__empty" id="<%= dom_id(problem, :discussion_empty) %>"><%= t("comments.discussion.empty") %></p>
+  <% end %>
+
+  <ol class="comments" id="<%= dom_id(problem, :comments) %>">
+    <%= render partial: "comments/comment", collection: comments.fetch(nil, []), as: :comment,
+               locals: { problem:, parent: nil, comments: } %>
+  </ol>
+
+  <%= render "comments/form", problem:, comment: Comment.new %>
+</section>

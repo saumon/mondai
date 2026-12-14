@@ -103,3 +103,36 @@ class ProblemScoreTest < ActiveSupport::TestCase
     assert_equal [ problems(:vpn), problems(:heating) ], Problem.recent.to_a
   end
 end
+
+# Covers the comment count shown by the lists (`problems`, `problem-discussion`).
+class ProblemCommentsCountTest < ActiveSupport::TestCase
+  def listed(problem, scope: :top)
+    Problem.public_send(scope).find { it.id == problem.id }
+  end
+
+  test "the count includes replies, and is 0 without comments" do
+    %i[top recent].each do |scope|
+      assert_equal 3, listed(problems(:heating), scope:).comments_count
+      assert_equal 0, listed(problems(:vpn), scope:).comments_count
+    end
+  end
+
+  test "comments change neither the scores nor the vote counts" do
+    Vote.create!(user: users(:three), problem: problems(:heating), value: -1)
+    before = listed(problems(:heating))
+    2.times { Comment.create!(problem: problems(:heating), user: users(:three), body: "Encore un avis.") }
+
+    after = listed(problems(:heating))
+    assert_equal 5, after.comments_count
+    assert_equal [ before.score, before.upvotes_count, before.downvotes_count ],
+                 [ after.score, after.upvotes_count, after.downvotes_count ]
+    assert_equal [ 0, 1, 1 ], [ after.score, after.upvotes_count, after.downvotes_count ]
+  end
+
+  test "at equal score, the most recent stays first even if the older one has comments" do
+    Vote.delete_all
+    Comment.create!(problem: problems(:heating), user: users(:three), body: "Toujours en panne.")
+
+    assert_equal [ problems(:vpn), problems(:heating) ], Problem.top.to_a
+  end
+end

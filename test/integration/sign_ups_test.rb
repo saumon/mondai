@@ -32,7 +32,7 @@ class SignUpsTest < ActionDispatch::IntegrationTest
   end
 
   test "the very first sign-up gets the administrator role" do
-    [ Vote, Problem, Session, User ].each(&:delete_all)
+    [ Comment, Vote, Problem, Session, User ].each(&:delete_all)
 
     sign_up
 
@@ -114,7 +114,7 @@ class SignUpsTest < ActionDispatch::IntegrationTest
   end
 
   test "the very first account signs up whatever its domain, as the administrator" do
-    [ Vote, Problem, Session, User ].each(&:delete_all)
+    [ Comment, Vote, Problem, Session, User ].each(&:delete_all)
     restrict_sign_up_to "exemple.fr"
 
     assert_difference "User.count", 1 do

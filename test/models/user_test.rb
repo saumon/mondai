@@ -128,7 +128,7 @@ class UserSignUpTest < ActiveSupport::TestCase
   end
 
   test "the very first account is an administrator" do
-    [ Vote, Problem, Session, User ].each(&:delete_all)
+    [ Comment, Vote, Problem, Session, User ].each(&:delete_all)
 
     user = sign_up
 
@@ -144,7 +144,7 @@ class UserSignUpTest < ActiveSupport::TestCase
   end
 
   test "an invalid first sign-up saves nothing and leaves the role to the next one" do
-    [ Vote, Problem, Session, User ].each(&:delete_all)
+    [ Comment, Vote, Problem, Session, User ].each(&:delete_all)
 
     assert_not sign_up(pseudo: "").persisted?
     assert sign_up.admin?

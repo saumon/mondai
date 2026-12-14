@@ -1,0 +1,6 @@
+<%# locals: (problem:, parent:, comment: Comment.new, open: false) %>
+<%# A <details> opens the reply form without JavaScript. %>
+<%= tag.details class: "comment__reply", id: dom_id(parent, :reply), open: do %>
+  <summary class="comment__reply-toggle"><%= t("comments.reply.toggle") %></summary>
+  <%= render "comments/form", problem:, comment:, parent: %>
+<% end %>

@@ -203,6 +203,7 @@ class ProblemsTest < ActionDispatch::IntegrationTest
   end
 
   test "an empty list says so and offers to report a problem" do
+    Comment.delete_all
     Vote.delete_all
     Problem.delete_all
 

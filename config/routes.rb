@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resource :space, only: :show
   resources :problems, only: %i[index show new create] do
     resource :vote, only: %i[update destroy]
+    resources :comments, only: :create
   end
   namespace :admin do
     root "home#show"
