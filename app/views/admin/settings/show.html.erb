@@ -1,0 +1,46 @@
+<% content_for :title, t(".title") %>
+
+<main class="page admin">
+  <%= ink_heading t(".title") %>
+  <%= render "shared/brush_stroke" %>
+  <p class="page__lead"><%= t(".lead") %></p>
+  <p class="admin__back"><%= link_to t(".back"), admin_root_path %></p>
+
+  <section class="danger-zone" aria-labelledby="danger-zone-title">
+    <h2 class="danger-zone__title" id="danger-zone-title"><%= t(".danger_zone") %></h2>
+    <p class="danger-zone__lead"><%= t(".danger_lead") %></p>
+
+    <%= form_with model: @setting, url: admin_settings_path, method: :patch, class: "form" do |form| %>
+      <% if @setting.errors.any? %>
+        <ul class="form__errors" role="alert">
+          <% @setting.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <div class="form__field form__field--check">
+        <%= form.check_box :signup_restricted, aria: { describedby: "signup_restricted_hint" } %>
+        <%= form.label :signup_restricted, t(".signup_restricted") %>
+        <small class="form__hint" id="signup_restricted_hint"><%= t(".signup_restricted_hint") %></small>
+      </div>
+
+      <div class="form__field">
+        <%= form.label :allowed_domains_text, t(".allowed_domains") %>
+        <div class="form__control">
+          <%= form.text_area :allowed_domains_text, rows: 4, autocapitalize: "none", spellcheck: false,
+                             aria: { describedby: "allowed_domains_hint", invalid: @setting.errors.include?(:allowed_domains) || nil } %>
+        </div>
+        <small class="form__hint" id="allowed_domains_hint"><%= t(".allowed_domains_hint") %></small>
+      </div>
+
+      <% if @setting.closed? %>
+        <p class="danger-zone__warning" role="status"><%= t(".closed_warning") %></p>
+      <% end %>
+
+      <div class="form__actions">
+        <%= form.button t(".submit"), class: "button button--seal" %>
+      </div>
+    <% end %>
+  </section>
+</main>

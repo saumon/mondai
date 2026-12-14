@@ -1,0 +1,18 @@
+<% content_for :title, t(".title") %>
+
+<main class="page admin">
+  <%= ink_heading t(".title") %>
+  <%= render "shared/brush_stroke" %>
+  <p class="page__lead"><%= t(".lead") %></p>
+
+  <nav class="admin-menu" aria-label="<%= t(".navigation") %>">
+    <%= link_to admin_users_path, class: "admin-menu__item" do %>
+      <span class="admin-menu__label"><%= t(".users") %></span>
+      <span class="admin-menu__detail"><%= t(".users_detail") %></span>
+    <% end %>
+    <%= link_to admin_settings_path, class: "admin-menu__item" do %>
+      <span class="admin-menu__label"><%= t(".settings") %></span>
+      <span class="admin-menu__detail"><%= t(".settings_detail") %></span>
+    <% end %>
+  </nav>
+</main>

@@ -20,12 +20,20 @@ class User < ApplicationRecord
   # Creates an account from the sign-up form. The account is an administrator
   # only when no other account exists yet. SQLite transactions start IMMEDIATE,
   # so two simultaneous first sign-ups are serialized: only one becomes admin.
+  # When sign-up is restricted to some email domains, every account but the very
+  # first one must have an allowed domain (the first one is always accepted, so
+  # the application always gets its administrator).
   # Returns the user, persisted or not.
   def self.sign_up(attributes)
     transaction do
       new(attributes).tap do |user|
         user.admin = none?
-        user.save
+        if user.admin? || Setting.instance.allows_sign_up_from?(user.email_address)
+          user.save
+        else
+          user.valid?
+          user.errors.add(:base, :domain_not_allowed) if user.email_address.present?
+        end
       end
     end
   end

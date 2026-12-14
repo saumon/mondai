@@ -8,7 +8,7 @@
     <p class="page__lead"><%= t(".signed_in_as", pseudo: @user.pseudo) %></p>
   </div>
   <% if @user.admin? %>
-    <p class="space__admin"><%= link_to t(".administration"), admin_users_path, class: "button button--secondary" %></p>
+    <p class="space__admin"><%= link_to t(".administration"), admin_root_path, class: "button button--secondary" %></p>
   <% end %>
 
   <h2 class="page__subtitle"><%= t(".my_problems") %></h2>

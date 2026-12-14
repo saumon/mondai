@@ -12,11 +12,23 @@ class SignUpsController < ApplicationController
       start_new_session_for @user
       redirect_to problems_path
     else
+      show_domain_refusal_as_alert
       render :show, status: :unprocessable_entity
     end
   end
 
   private
+    # A refused domain is shown like a refused sign-in: as an alert toast, not
+    # in the list of field errors.
+    def show_domain_refusal_as_alert
+      refusal = @user.errors.where(:base, :domain_not_allowed).first
+      return unless refusal
+
+      @domain_refused = true
+      flash.now[:alert] = refusal.message
+      @user.errors.delete(:base, :domain_not_allowed)
+    end
+
     def sign_up_params
       params.expect(user: [ :pseudo, :email_address, :password, :password_confirmation ])
     end

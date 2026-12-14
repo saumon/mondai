@@ -47,6 +47,94 @@ class SignUpsTest < ActionDispatch::IntegrationTest
     assert_not User.find_by!(email_address: "new@example.com").admin?
   end
 
+  # Covers "Restriction d'inscription par nom de domaine", "Premier compte exempté
+  # de la restriction" and "Comptes existants non affectés" in `authentication`.
+  def restrict_sign_up_to(*domains)
+    Setting.instance.update!(signup_restricted: true, allowed_domains: domains)
+  end
+
+  test "a restricted sign-up accepts an allowed domain, whatever the case" do
+    restrict_sign_up_to "exemple.fr"
+
+    assert_difference "User.count", 1 do
+      sign_up(email_address: "Alice@Exemple.fr")
+    end
+
+    assert_redirected_to problems_path
+  end
+
+  test "a restricted sign-up refuses another domain with a message that lists no domain" do
+    restrict_sign_up_to "exemple.fr"
+
+    assert_no_difference [ "User.count", "Session.count" ] do
+      sign_up(email_address: "alice@autre.org")
+    end
+
+    assert_response :unprocessable_entity
+    assert_select ".toast.flash--alert[role=alert] .toast__text", "Nom de domaine non autorisé pour l'inscription"
+    assert_select ".form__errors", count: 0
+    assert_select "input[name=?][aria-invalid=true]", "user[email_address]"
+    assert_no_match(/exemple\.fr/, response.body)
+  end
+
+  test "a restricted sign-up refuses a sub-domain of an allowed domain" do
+    restrict_sign_up_to "exemple.fr"
+
+    assert_no_difference "User.count" do
+      sign_up(email_address: "alice@mail.exemple.fr")
+    end
+
+    assert_response :unprocessable_entity
+  end
+
+  test "a restricted sign-up accepts any of several allowed domains" do
+    restrict_sign_up_to "exemple.fr", "exemple.org"
+
+    assert_difference "User.count", 1 do
+      sign_up(email_address: "bob@exemple.org")
+    end
+  end
+
+  test "an unrestricted sign-up accepts any domain, even with domains listed" do
+    Setting.instance.update!(signup_restricted: false, allowed_domains: [ "exemple.fr" ])
+
+    assert_difference "User.count", 1 do
+      sign_up(email_address: "alice@autre.org")
+    end
+  end
+
+  test "a restricted sign-up with no allowed domain refuses everybody" do
+    restrict_sign_up_to
+
+    assert_no_difference "User.count" do
+      sign_up(email_address: "alice@exemple.fr")
+    end
+
+    assert_response :unprocessable_entity
+  end
+
+  test "the very first account signs up whatever its domain, as the administrator" do
+    [ Vote, Problem, Session, User ].each(&:delete_all)
+    restrict_sign_up_to "exemple.fr"
+
+    assert_difference "User.count", 1 do
+      sign_up(email_address: "alice@autre.org")
+    end
+
+    assert_redirected_to problems_path
+    assert User.find_by!(email_address: "alice@autre.org").admin?
+  end
+
+  test "an account outside the allowed domains keeps signing in after the restriction is turned on" do
+    user = users(:two)
+    restrict_sign_up_to "autre.org"
+
+    post session_path, params: { email_address: user.email_address, password: "password" }
+
+    assert_redirected_to problems_path
+    assert_equal user, Session.order(:id).last.user
+  end
+
   test "asking for the administrator role in the form is ignored" do
     post sign_up_path, params: { user: { pseudo: "newbie", email_address: "new@example.com",
                                          password: PASSWORD, password_confirmation: PASSWORD, admin: "1" } }

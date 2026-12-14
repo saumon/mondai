@@ -1,6 +1,6 @@
 # Mondai
 
-Application web Ruby on Rails, en français, de remontée de problèmes en entreprise : les salariés inscrits signalent des problèmes, en signant ou anonymement, et votent pour ou contre ceux de leurs collègues afin de faire ressortir les plus partagés. Le premier compte inscrit est administrateur : il accède à une zone d'administration qui liste les utilisateurs. Le comportement détaillé est décrit dans `openspec/specs/`.
+Application web Ruby on Rails, en français, de remontée de problèmes en entreprise : les salariés inscrits signalent des problèmes, en signant ou anonymement, et votent pour ou contre ceux de leurs collègues afin de faire ressortir les plus partagés. Le premier compte inscrit est administrateur : il accède à une zone d'administration qui liste les utilisateurs et permet de restreindre l'inscription à certains noms de domaine d'e-mail. Le comportement détaillé est décrit dans `openspec/specs/`.
 
 ## Pile technique
 

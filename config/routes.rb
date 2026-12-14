@@ -6,7 +6,9 @@ Rails.application.routes.draw do
     resource :vote, only: %i[update destroy]
   end
   namespace :admin do
+    root "home#show"
     resources :users, only: :index
+    resource :settings, only: %i[show update]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

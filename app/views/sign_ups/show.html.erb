@@ -27,7 +27,8 @@
     <div class="form__field" style="--i: 1">
       <%= form.label :email_address %>
       <div class="form__control">
-        <%= form.email_field :email_address, required: true, autocomplete: "email" %>
+        <%= form.email_field :email_address, required: true, autocomplete: "email",
+                             aria: { invalid: @domain_refused || nil } %>
       </div>
     </div>
 

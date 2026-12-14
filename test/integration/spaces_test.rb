@@ -22,9 +22,9 @@ class SpacesTest < ActionDispatch::IntegrationTest
 
     get space_path
 
-    assert_select "main a[href=?]", admin_users_path, "Administration"
-    assert_select "nav.navigation a[href=?]", admin_users_path, count: 0
-    assert_select "nav.tabbar a[href=?]", admin_users_path, count: 0
+    assert_select "main a[href=?]", admin_root_path, "Administration"
+    assert_select "nav.navigation a[href=?]", admin_root_path, count: 0
+    assert_select "nav.tabbar a[href=?]", admin_root_path, count: 0
   end
 
   test "a user who is not an administrator has no link to the administration" do
@@ -32,7 +32,7 @@ class SpacesTest < ActionDispatch::IntegrationTest
 
     get space_path
 
-    assert_select "a[href=?]", admin_users_path, count: 0
+    assert_select "a[href=?]", admin_root_path, count: 0
   end
 
   test "a visitor is sent to the sign-in form without seeing the page" do

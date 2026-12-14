@@ -69,6 +69,30 @@ fr:
       no_problems_link: "Dénoncer un problème"
       administration: "Administration"
   admin:
+    home:
+      show:
+        title: "Administration"
+        lead: "Supervisez Mondai et réglez son fonctionnement."
+        navigation: "Sections de l'administration"
+        users: "Utilisateurs"
+        users_detail: "Les comptes inscrits et leur activité."
+        settings: "Réglages"
+        settings_detail: "Les réglages de l'application, dont la zone de danger."
+    settings:
+      update:
+        updated: "Réglages enregistrés."
+      show:
+        title: "Réglages"
+        lead: "Les réglages de l'application."
+        back: "Retour à l'administration"
+        danger_zone: "Zone de danger"
+        danger_lead: "Ces réglages changent qui peut rejoindre Mondai. Les comptes existants ne sont jamais affectés."
+        signup_restricted: "Restreindre l'inscription par nom de domaine"
+        signup_restricted_hint: "Quand cette option est active, seules les adresses e-mail des domaines ci-dessous peuvent créer un compte. Seul le tout premier compte en est dispensé."
+        allowed_domains: "Domaines autorisés"
+        allowed_domains_hint: "Un domaine par ligne, par exemple exemple.fr. Le domaine doit correspondre exactement : les sous-domaines ne sont pas acceptés."
+        closed_warning: "Aucun domaine n'est autorisé : plus aucune nouvelle inscription n'est possible tant que la restriction est active."
+        submit: "Enregistrer"
     users:
       index:
         title: "Utilisateurs"
@@ -164,6 +188,8 @@ fr:
         description: "Description"
         category: "Catégorie"
         anonymous: "Publier anonymement"
+      setting:
+        allowed_domains: "Domaines autorisés"
       user:
         email_address: "Adresse e-mail"
         pseudo: "Pseudo"
@@ -175,10 +201,16 @@ fr:
           attributes:
             category:
               inclusion: "n'est pas valide"
+        setting:
+          attributes:
+            allowed_domains:
+              invalid_domains: "contient des noms de domaine invalides : %{domains}"
         vote:
           own_problem: "Vous ne pouvez pas voter sur votre propre problème."
         user:
           attributes:
+            base:
+              domain_not_allowed: "Nom de domaine non autorisé pour l'inscription"
             email_address:
               taken: "est déjà utilisée"
             pseudo:
