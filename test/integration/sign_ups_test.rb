@@ -31,6 +31,30 @@ class SignUpsTest < ActionDispatch::IntegrationTest
     assert_response :ok
   end
 
+  test "the very first sign-up gets the administrator role" do
+    [ Vote, Problem, Session, User ].each(&:delete_all)
+
+    sign_up
+
+    assert_redirected_to problems_path
+    assert User.find_by!(email_address: "new@example.com").admin?
+  end
+
+  test "a sign-up when accounts already exist is not an administrator" do
+    sign_up
+
+    assert_redirected_to problems_path
+    assert_not User.find_by!(email_address: "new@example.com").admin?
+  end
+
+  test "asking for the administrator role in the form is ignored" do
+    post sign_up_path, params: { user: { pseudo: "newbie", email_address: "new@example.com",
+                                         password: PASSWORD, password_confirmation: PASSWORD, admin: "1" } }
+
+    assert_redirected_to problems_path
+    assert_not User.find_by!(email_address: "new@example.com").admin?
+  end
+
   test "an invalid email address, short password or different confirmation creates nothing" do
     [
       { email_address: "not-an-email" },

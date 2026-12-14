@@ -67,6 +67,21 @@ fr:
       my_problems: "Mes problèmes"
       no_problems: "Vous n'avez encore publié aucun problème."
       no_problems_link: "Dénoncer un problème"
+      administration: "Administration"
+  admin:
+    users:
+      index:
+        title: "Utilisateurs"
+        lead:
+          one: "%{count} compte inscrit sur Mondai."
+          other: "%{count} comptes inscrits sur Mondai."
+        caption: "Liste des utilisateurs, du plus ancien au plus récent"
+        pseudo: "Pseudo"
+        email_address: "Adresse e-mail"
+        signed_up_on: "Inscription"
+        problems_count: "Problèmes"
+        role: "Rôle"
+        admin: "Administrateur"
   shared:
     navigation:
       label: "Navigation principale"

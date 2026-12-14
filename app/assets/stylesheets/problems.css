@@ -272,6 +272,10 @@
     transform: rotate(-6deg);
     animation: stamp-in 0.7s var(--ease-stamp) 0.6s both;
   }
+
+  .space__admin {
+    margin: 1.5rem 0 0;
+  }
 }
 
 /* Publication form with its live preview */

@@ -7,8 +7,8 @@ class SignUpsController < ApplicationController
   end
 
   def create
-    @user = User.new(sign_up_params)
-    if @user.save
+    @user = User.sign_up(sign_up_params)
+    if @user.persisted?
       start_new_session_for @user
       redirect_to problems_path
     else

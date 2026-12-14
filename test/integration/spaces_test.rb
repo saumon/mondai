@@ -16,6 +16,25 @@ class SpacesTest < ActionDispatch::IntegrationTest
     assert_select "form[action=?] button", session_path, "Se déconnecter"
   end
 
+  # Covers "Accès à l'administration depuis l'espace personnel" in `administration`.
+  test "an administrator's space links to the administration" do
+    sign_in_as users(:one)
+
+    get space_path
+
+    assert_select "main a[href=?]", admin_users_path, "Administration"
+    assert_select "nav.navigation a[href=?]", admin_users_path, count: 0
+    assert_select "nav.tabbar a[href=?]", admin_users_path, count: 0
+  end
+
+  test "a user who is not an administrator has no link to the administration" do
+    sign_in_as users(:two)
+
+    get space_path
+
+    assert_select "a[href=?]", admin_users_path, count: 0
+  end
+
   test "a visitor is sent to the sign-in form without seeing the page" do
     get space_path
 

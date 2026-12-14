@@ -12,6 +12,10 @@ users = pseudos.index_with do |pseudo|
   end
 end
 
+# Seeded accounts skip the sign-up, so none would be the first-account
+# administrator: alice takes the role when no account holds it yet.
+users["alice"].update!(admin: true) unless User.exists?(admin: true)
+
 # author, anonymous, category, days ago, title, description, upvotes, downvotes
 PROBLEMS = [
   [ "alice", true, "premises", 21, "Chauffage en panne au bâtiment B",

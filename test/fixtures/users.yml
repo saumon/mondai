@@ -1,8 +1,10 @@
 <% password_digest = BCrypt::Password.create("password") %>
 
+# `one` is the administrator: the first account created.
 one:
   email_address: one@example.com
   pseudo: Alice
+  admin: true
   password_digest: <%= password_digest %>
 
 two:

@@ -1,6 +1,6 @@
 # Mondai
 
-Application web Ruby on Rails, en français, de remontée de problèmes en entreprise : les salariés inscrits signalent des problèmes, en signant ou anonymement, et votent pour ou contre ceux de leurs collègues afin de faire ressortir les plus partagés. Le comportement détaillé est décrit dans `openspec/specs/`.
+Application web Ruby on Rails, en français, de remontée de problèmes en entreprise : les salariés inscrits signalent des problèmes, en signant ou anonymement, et votent pour ou contre ceux de leurs collègues afin de faire ressortir les plus partagés. Le premier compte inscrit est administrateur : il accède à une zone d'administration qui liste les utilisateurs. Le comportement détaillé est décrit dans `openspec/specs/`.
 
 ## Pile technique
 
@@ -34,7 +34,7 @@ bin/dev          # http://localhost:3000
 
 `bin/dev` écoute sur toutes les interfaces réseau : l'application est aussi accessible depuis les autres machines du réseau local, via l'adresse IP de la machine (par exemple `http://192.168.1.23:3000`). Pour la limiter à cette machine : `bin/dev -b 127.0.0.1`.
 
-En développement, la base contient des données d'exemple (`db/seeds/development.rb`) : une dizaine de comptes `<pseudo>@example.com` (par exemple `alice@example.com`), tous avec le mot de passe `motdepasse-dev`, des problèmes et des votes. `bin/setup` les charge à la création de la base ; `bin/rails db:seed` les remet en état, et `bin/setup --reset` repart d'une base vide.
+En développement, la base contient des données d'exemple (`db/seeds/development.rb`) : une dizaine de comptes `<pseudo>@example.com` (par exemple `alice@example.com`), tous avec le mot de passe `motdepasse-dev`, des problèmes et des votes. Sur une base sans administrateur, `alice@example.com` est administratrice. `bin/setup` les charge à la création de la base ; `bin/rails db:seed` les remet en état, et `bin/setup --reset` repart d'une base vide.
 
 ## Langue et fuseau horaire
 

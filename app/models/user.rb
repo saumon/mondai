@@ -16,4 +16,17 @@ class User < ApplicationRecord
                      uniqueness: { case_sensitive: false }
   validates :password, length: { minimum: 12 }, allow_nil: true
   validates :password_confirmation, presence: true, if: -> { password.present? }
+
+  # Creates an account from the sign-up form. The account is an administrator
+  # only when no other account exists yet. SQLite transactions start IMMEDIATE,
+  # so two simultaneous first sign-ups are serialized: only one becomes admin.
+  # Returns the user, persisted or not.
+  def self.sign_up(attributes)
+    transaction do
+      new(attributes).tap do |user|
+        user.admin = none?
+        user.save
+      end
+    end
+  end
 end

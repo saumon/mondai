@@ -118,3 +118,39 @@ class UserTest < ActiveSupport::TestCase
     assert users(:one).authenticate("password")
   end
 end
+
+# Covers "Premier compte administrateur" in `authentication`.
+class UserSignUpTest < ActiveSupport::TestCase
+  PASSWORD = "a-long-enough-password"
+
+  def sign_up(**attributes)
+    User.sign_up({ email_address: "new@example.com", pseudo: "newbie", password: PASSWORD, password_confirmation: PASSWORD }.merge(attributes))
+  end
+
+  test "the very first account is an administrator" do
+    [ Vote, Problem, Session, User ].each(&:delete_all)
+
+    user = sign_up
+
+    assert user.persisted?
+    assert user.admin?
+  end
+
+  test "an account created when others exist is not an administrator" do
+    user = sign_up
+
+    assert user.persisted?
+    assert_not user.admin?
+  end
+
+  test "an invalid first sign-up saves nothing and leaves the role to the next one" do
+    [ Vote, Problem, Session, User ].each(&:delete_all)
+
+    assert_not sign_up(pseudo: "").persisted?
+    assert sign_up.admin?
+  end
+
+  test "accounts are not administrators by default" do
+    assert_not User.new.admin?
+  end
+end
