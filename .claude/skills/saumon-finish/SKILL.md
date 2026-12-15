@@ -29,26 +29,58 @@ Si oui :
 
 ### Où écrire quoi
 
-Le README est la vitrine du projet : il reste court, professionnel et à jour. Le comportement de l'application est décrit dans `openspec/specs/`, qui reste la source de vérité ; le README n'en recopie pas le contenu.
+Le README est la vitrine du projet sur GitHub : il présente d'abord le produit, puis ce qu'un contributeur doit savoir, et il reste exact. Le comportement de l'application est décrit dans `openspec/specs/`, qui reste la source de vérité ; le README n'en recopie pas le contenu.
 
-Le README suit ce plan : titre et présentation courte, *Pile technique*, *Prérequis*, *Démarrage*, *Langue et fuseau horaire*, *Tests et contrôles qualité*, *Déploiement*.
+Le README suit ce plan :
+
+1. En-tête centré : logo de l'application en guise de titre (`docs/images/logo.png`, dans le `<h1>`, texte alternatif « Mondai »), accroche, badges, liens rapides (*Site web*, *Démarrage rapide*, *Fonctionnalités*, *Construit avec l'IA*, *Déploiement*, *Licence*), capture d'écran (`docs/images/top.png`).
+2. *Pourquoi Mondai*
+3. *Fonctionnalités* (pour les salariés, pour l'administrateur)
+4. *Démarrage rapide* (prérequis, installation, données de démonstration)
+5. *Construit avec l'IA* (Spec-Driven Development avec OpenSpec)
+6. *Pile technique*
+7. *Langue et fuseau horaire*
+8. *Tests et contrôles qualité*
+9. *Déploiement* (générique ; l'instance de l'auteur est dans `docs/deployment.md`)
+10. *Landing page*
+11. *Licence*
 
 | Le diff introduit… | À mettre à jour |
 |---|---|
-| une capacité visible nouvelle pour l'utilisateur | une phrase dans la présentation, ou une section *Fonctionnalités* à proposer ; le détail reste dans `openspec/specs/` |
-| une commande, un prérequis, un changement de version (Ruby, Rails) | *Prérequis*, *Démarrage*, *Pile technique*, `.ruby-version` et l'`ARG RUBY_VERSION` du `Dockerfile` en cohérence |
-| un changement de langue, de traduction ou de fuseau horaire | *Langue et fuseau horaire* |
+| une capacité visible nouvelle pour l'utilisateur | une ligne dans *Fonctionnalités* (et, si elle change le propos, dans *Pourquoi Mondai*) ; le détail reste dans `openspec/specs/`. Si l'écran du Top change nettement, proposer de reprendre `docs/images/top.png` avec les seeds de développement |
+| une commande, un prérequis, un changement de version (Ruby, Rails) | *Démarrage rapide*, *Pile technique*, les badges Ruby et Rails, `.ruby-version` et l'`ARG RUBY_VERSION` du `Dockerfile` en cohérence |
+| un changement de langue, de traduction ou de fuseau horaire | *Langue et fuseau horaire* et le badge i18n |
 | une étape de vérification ou de CI (`config/ci.rb`, `.github/workflows/`) | *Tests et contrôles qualité* |
-| un point de déploiement ou de reprise (migration, volume, secret, `config/deploy.yml`) | *Déploiement* |
-| un sujet sans section existante | proposer une nouvelle section (et son entrée au sommaire), sans l'écrire avant l'accord de l'utilisateur |
+| un point de déploiement générique (migration au démarrage, volume, secret, contrôle de santé) | *Déploiement* |
+| un détail de l'instance de l'auteur (serveur, reverse proxy, registre, domaine, `/saumon-deploy`) | `docs/deployment.md`, jamais le README |
+| un changement dans la méthode de travail (OpenSpec, cycle d'un change) | *Construit avec l'IA* |
+| un changement de la page de présentation (`docs/`) | *Landing page* |
+| un changement de licence ou de contact commercial | *Licence*, le badge de licence et la landing (`docs/index.html`) en cohérence avec `LICENSE` |
+| un sujet sans section existante | proposer une nouvelle section (et son lien dans l'en-tête si besoin), sans l'écrire avant l'accord de l'utilisateur |
 
 ### Règles de rédaction
 
-- Français, ton neutre et factuel, vouvoiement. Pas de formulation promotionnelle.
+- Français, vouvoiement. Orienté produit mais factuel : chaque affirmation se vérifie dans le dépôt (code, specs, configuration), sans superlatif ni promesse.
 - Ne répète pas une information : le README renvoie vers `openspec/specs/` au lieu de les recopier.
 - Ne grave pas de chiffres qui vieillissent (nombre de tests, de spécifications, de changements archivés).
-- Garde la structure et l'ordre des sections. Si le README a un sommaire et que tu ajoutes ou renommes une section, mets-le à jour.
-- Badges : n'en ajoute ni n'en retire sans que l'utilisateur le demande, sauf pour refléter un changement réel (version de Ruby ou de Rails, ajout d'une licence). N'invente jamais un badge dont tu ne peux pas vérifier la source (licence absente, déploiement non configuré, workflow qui ne passe pas).
+- Garde la structure et l'ordre des sections. Si tu ajoutes ou renommes une section, mets à jour les liens rapides de l'en-tête ; les ancres suivent la règle de GitHub (minuscules, ponctuation retirée, espaces remplacés par des tirets, accents conservés : « Construit avec l'IA » donne `#construit-avec-lia`).
+- Ne présente jamais Mondai comme « open source » : la licence PolyForm Noncommercial n'est pas une licence open source.
+- Ne nomme aucun agent ni modèle d'IA dans *Construit avec l'IA* sans que l'utilisateur le demande.
+- Badges : n'en ajoute ni n'en retire sans que l'utilisateur le demande, sauf pour refléter un changement réel. Chaque badge reflète une source vérifiable :
+
+  | Badge | Source |
+  |---|---|
+  | CI | `.github/workflows/ci.yml`, qui doit passer sur `dev` |
+  | Ruby | `.ruby-version` |
+  | Rails | `Gemfile.lock` |
+  | SQLite | `config/database.yml` |
+  | i18n | `config/locales/` |
+  | code style | `.rubocop.yml` |
+  | licence | `LICENSE` |
+  | spec-driven OpenSpec | `openspec/` |
+  | built with AI | section *Construit avec l'IA* |
+
+  N'invente jamais un badge dont tu ne peux pas vérifier la source (couverture de tests, version publiée, déploiement non configuré, workflow qui ne passe pas).
 - Ne documente pas ce que le code dit déjà (noms de classes, détails d'implémentation) : seulement ce qu'un utilisateur ou un contributeur doit savoir.
 
 ## 3. Vérifications (bloquantes)
