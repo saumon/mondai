@@ -1,6 +1,6 @@
 ---
 name: saumon-finish
-description: "Termine une session de travail sur Mondai : vérifie si le README est à jour, lance les vérifications (tests, RuboCop, tests système, bin/ci) sous la version de Ruby du projet, committe tous les fichiers modifiés en conventional commit en anglais après validation du message, puis propose le push. À invoquer explicitement avec /saumon-finish."
+description: "Termine une session de travail sur Mondai : avertit si un change OpenSpec n'est pas archivé, vérifie si le README est à jour, lance les vérifications (tests, RuboCop, tests système, bin/ci) sous la version de Ruby du projet, committe tous les fichiers modifiés en conventional commit en anglais après validation du message, puis propose le push. À invoquer explicitement avec /saumon-finish."
 disable-model-invocation: true
 ---
 
@@ -14,6 +14,26 @@ Lance `git status --short` et `git branch --show-current`.
 
 - Si l'arbre est propre, dis-le et arrête-toi : il n'y a rien à committer.
 - Sinon, garde en tête la liste des fichiers modifiés et non suivis, elle sert aux étapes suivantes.
+
+### Changes OpenSpec non archivés
+
+Lance ensuite `openspec list --json` et lis le tableau `changes` : il contient les changes actifs, c'est-à-dire pas encore archivés, avec `completedTasks` et `totalTasks`.
+
+- Si le tableau est vide, continue sans rien dire.
+- Si la commande échoue ou ne renvoie pas de JSON valide, signale-le en une phrase et continue : ce contrôle n'est qu'un avertissement.
+- Sinon, avertis dès qu'un change est actif, que le diff le concerne ou non. Ce n'est **pas** un blocage : committer un change actif est légitime, par exemple quand une vérification ne peut se faire qu'après le push et la publication.
+
+La question doit se suffire à elle-même : elle liste chaque change actif avec son avancement, par exemple « add-social-preview (4/4 tâches) ». Pour chacun, elle précise :
+- tâches toutes faites : « toutes ses tâches sont faites : il a peut-être été oublié à l'archivage » ;
+- tâches restantes : « travail en cours » ;
+- aucune tâche suivie (`totalTasks` à 0) : rien de plus.
+
+Les choix sont :
+- *Archiver d'abord* : arrête le skill sans rien stager ni lancer. Indique de lancer `/openspec-archive-change <nom>`, puis de relancer `/saumon-finish`. N'archive pas toi-même.
+- *Committer quand même* : continue à l'étape 2, et rappelle dans le résumé final quels changes restent à archiver.
+- *Annuler* : arrête le skill sans rien faire.
+
+Une réponse vide ou ambiguë n'est pas un choix : repose la question.
 
 ## 2. README
 
@@ -171,4 +191,4 @@ Si l'utilisateur refuse, termine sans pousser. En cas d'échec du push (branche 
 
 ## 8. Résumé
 
-Termine par un résumé court : README (vérifié / modifié / ignoré), vérifications (tests, RuboCop, tests système, `bin/ci` passés), hash et titre du commit, push (fait / non fait).
+Termine par un résumé court : README (vérifié / modifié / ignoré), vérifications (tests, RuboCop, tests système, `bin/ci` passés), hash et titre du commit, push (fait / non fait). Si l'utilisateur a choisi *Committer quand même* à l'étape 1, rappelle les changes OpenSpec qui restent à archiver.
