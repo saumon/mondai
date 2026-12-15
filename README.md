@@ -148,6 +148,18 @@ python3 -m http.server 8000 -d docs   # http://localhost:8000
 
 La page reprend l'identité Hanko de l'application sans passer par Rails : `docs/assets/hanko.css` est une copie de `app/assets/stylesheets/base.css`, et `docs/assets/landing.css` recopie les composants de `layout.css` et `home.css` qu'elle utilise. Toute modification de ces fichiers doit être reportée à la main dans `docs/`.
 
+### Aperçu de partage
+
+Les balises Open Graph et Twitter Card du `<head>` de `docs/index.html` fournissent l'aperçu affiché quand le lien est partagé (Teams, WhatsApp, LinkedIn, Slack…). Leur image, `docs/og.png` (PNG de 1 200 × 630 px), est la capture de `script/og-image.html`, une page hors du site publié qui utilise les styles et les polices de la landing. Après avoir modifié cette page, régénérez l'image avec Chrome ou Chromium (adaptez le nom du binaire) :
+
+```sh
+chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --virtual-time-budget=5000 \
+  --screenshot=docs/og.png "file://$PWD/script/og-image.html"
+```
+
+Les plateformes gardent l'aperçu d'une URL en cache plusieurs jours. Pour LinkedIn, [Post Inspector](https://www.linkedin.com/post-inspector/) force une nouvelle lecture ; ailleurs, partagez temporairement l'URL avec un paramètre (`?v=2`).
+
 ## Licence
 
 Mondai est distribué sous la licence [PolyForm Noncommercial 1.0.0](LICENSE).
