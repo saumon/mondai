@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>Mondai – faire remonter les problèmes du terrain</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Mondai aide les salariés à faire remonter les problèmes du terrain jusqu'à la direction, en signant ou anonymement, dans l'esprit du Lean. Application à héberger sur votre serveur.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/reggae-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/yuji-syuku-landing.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/hanko.css">
+    <link rel="stylesheet" href="assets/landing.css">
+    <script src="assets/landing.js" defer></script>
+  </head>
+
+  <body>
+    <div class="floats" aria-hidden="true">
+      <span class="floats__glyph brush" style="--i: 0">問</span>
+      <span class="floats__glyph brush" style="--i: 1">題</span>
+      <span class="floats__glyph brush" style="--i: 2">賛</span>
+      <span class="floats__glyph brush" style="--i: 3">宝</span>
+      <span class="floats__glyph brush" style="--i: 4">改</span>
+      <span class="floats__glyph brush" style="--i: 5">善</span>
+    </div>
+
+    <header class="masthead">
+      <a class="brand" href="#top">
+        <span class="brand__seal">
+          <span class="brand__glyphs brush" aria-hidden="true">問題</span>
+        </span>
+        <span class="brand__name">Mondai</span>
+      </a>
+      <a class="button button--secondary" href="https://github.com/saumon/mondai">Voir sur GitHub</a>
+    </header>
+
+    <main class="page landing" id="top">
+      <span class="watermark brush" aria-hidden="true">問題</span>
+
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 class="ink hero__title" id="hero-title"><span class="ink__word"><span class="ink__letter" style="--i: 0">M</span><span class="ink__letter" style="--i: 1">o</span><span class="ink__letter" style="--i: 2">n</span><span class="ink__letter" style="--i: 3">d</span><span class="ink__letter" style="--i: 4">a</span><span class="ink__letter" style="--i: 5">i</span></span></h1>
+        <svg class="brush-stroke" aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none">
+          <path d="M4 12 C 60 4, 120 16, 180 8 S 270 6, 296 10" />
+        </svg>
+        <p class="hero__meaning"><span class="brush" aria-hidden="true">問題</span> Mondai&nbsp;: «&nbsp;problème&nbsp;» en japonais.</p>
+        <p class="hero__tagline">Un problème caché ne peut pas être résolu.</p>
+        <p class="page__lead hero__lead">Dans l'esprit du Lean, chaque problème est un trésor&nbsp;: il montre où l'entreprise peut progresser. Mondai permet aux salariés de faire remonter les problèmes qu'ils rencontrent, en signant ou anonymement, et met en avant ceux que le terrain partage le plus.</p>
+
+        <p class="maxim">
+          <span class="maxim__seals" aria-hidden="true">
+            <span class="seal seal--square brush">問題</span>
+            <span class="maxim__equals">=</span>
+            <span class="seal seal--round brush">宝</span>
+          </span>
+          <span class="maxim__text">Un problème est un trésor.</span>
+        </p>
+
+        <nav class="hero__actions" aria-label="Pour commencer">
+          <a class="button button--seal" href="https://github.com/saumon/mondai">Voir le code sur GitHub</a>
+          <a class="button button--secondary" href="#constat">Comprendre le constat</a>
+        </nav>
+      </section>
+
+      <!-- Constat -->
+      <section class="section" id="constat" aria-labelledby="constat-title" data-reveal>
+        <p class="section__kicker">Le constat</p>
+        <h2 class="section__title" id="constat-title">À chaque étage, des problèmes s'arrêtent</h2>
+        <p class="section__lead">Les problèmes naissent sur le terrain, là où le travail se fait. Pour atteindre la direction, ils doivent traverser chaque étage de la hiérarchie. Et à chaque étage, une partie d'entre eux ne va pas plus haut.</p>
+
+        <div class="pyramids" data-reveal>
+          <figure class="pyramid" aria-labelledby="pyramid-without-title">
+            <figcaption class="pyramid__title" id="pyramid-without-title">Sans Mondai</figcaption>
+            <ul class="pyramid__floors">
+              <li class="pyramid__floor" style="--w: 40%; --row: 3">
+                <span class="pyramid__name">Direction</span>
+                <span class="pyramid__count">1 sur 12</span>
+                <span class="pyramid__dots" aria-hidden="true"><span class="dot" style="--i: 0"></span></span>
+              </li>
+              <li class="pyramid__floor" style="--w: 60%; --row: 2">
+                <span class="pyramid__name">N+2</span>
+                <span class="pyramid__count">3 sur 12</span>
+                <span class="pyramid__dots" aria-hidden="true"><span class="dot" style="--i: 0"></span><span class="dot" style="--i: 1"></span><span class="dot" style="--i: 2"></span></span>
+              </li>
+              <li class="pyramid__floor" style="--w: 80%; --row: 1">
+                <span class="pyramid__name">N+1</span>
+                <span class="pyramid__count">6 sur 12</span>
+                <span class="pyramid__dots" aria-hidden="true"><span class="dot" style="--i: 0"></span><span class="dot" style="--i: 1"></span><span class="dot" style="--i: 2"></span><span class="dot" style="--i: 3"></span><span class="dot" style="--i: 4"></span><span class="dot" style="--i: 5"></span></span>
+              </li>
+              <li class="pyramid__floor pyramid__floor--genba" style="--w: 100%; --row: 0">
+                <span class="pyramid__name"><span class="brush" aria-hidden="true">現場</span> Terrain</span>
+                <span class="pyramid__count">12 problèmes</span>
+                <span class="pyramid__dots" aria-hidden="true"><span class="dot" style="--i: 0"></span><span class="dot" style="--i: 1"></span><span class="dot" style="--i: 2"></span><span class="dot" style="--i: 3"></span><span class="dot" style="--i: 4"></span><span class="dot" style="--i: 5"></span><span class="dot" style="--i: 6"></span><span class="dot" style="--i: 7"></span><span class="dot" style="--i: 8"></span><span class="dot" style="--i: 9"></span><span class="dot" style="--i: 10"></span><span class="dot" style="--i: 11"></span></span>
+              </li>
+            </ul>
+            <p class="pyramid__caption">Sur 12 problèmes vus sur le terrain, un seul atteint la direction.</p>
+          </figure>
+
+          <figure class="pyramid pyramid--mondai" aria-labelledby="pyramid-with-title">
+            <figcaption class="pyramid__title" id="pyramid-with-title">Avec Mondai</figcaption>
+            <div class="pyramid__stack">
+            <ul class="pyramid__floors">
+              <li class="pyramid__floor" style="--w: 40%; --row: 3">
+                <span class="pyramid__name">Direction</span>
+                <span class="pyramid__count">12 sur 12</span>
+                <span class="pyramid__dots" aria-hidden="true"><span class="dot" style="--i: 0"></span><span class="dot" style="--i: 1"></span><span class="dot" style="--i: 2"></span><span class="dot" style="--i: 3"></span><span class="dot" style="--i: 4"></span><span class="dot" style="--i: 5"></span><span class="dot" style="--i: 6"></span><span class="dot" style="--i: 7"></span><span class="dot" style="--i: 8"></span><span class="dot" style="--i: 9"></span><span class="dot" style="--i: 10"></span><span class="dot" style="--i: 11"></span></span>
+              </li>
+              <li class="pyramid__floor" style="--w: 60%; --row: 2">
+                <span class="pyramid__name">N+2</span>
+                <span class="pyramid__count">12 sur 12</span>
+              </li>
+              <li class="pyramid__floor" style="--w: 80%; --row: 1">
+                <span class="pyramid__name">N+1</span>
+                <span class="pyramid__count">12 sur 12</span>
+              </li>
+              <li class="pyramid__floor pyramid__floor--genba" style="--w: 100%; --row: 0">
+                <span class="pyramid__name"><span class="brush" aria-hidden="true">現場</span> Terrain</span>
+                <span class="pyramid__count">12 problèmes</span>
+                <span class="pyramid__dots" aria-hidden="true"><span class="dot" style="--i: 0"></span><span class="dot" style="--i: 1"></span><span class="dot" style="--i: 2"></span><span class="dot" style="--i: 3"></span><span class="dot" style="--i: 4"></span><span class="dot" style="--i: 5"></span><span class="dot" style="--i: 6"></span><span class="dot" style="--i: 7"></span><span class="dot" style="--i: 8"></span><span class="dot" style="--i: 9"></span><span class="dot" style="--i: 10"></span><span class="dot" style="--i: 11"></span></span>
+              </li>
+            </ul>
+            <span class="pyramid__channel" aria-hidden="true"><span class="seal seal--round brush">問題</span></span>
+            </div>
+            <p class="pyramid__caption">Les 12 problèmes sont visibles de tous les étages à la fois, et les votes font ressortir les plus partagés.</p>
+          </figure>
+        </div>
+        <p class="section__note">Chiffres donnés à titre d'illustration.</p>
+      </section>
+
+      <!-- Pourquoi -->
+      <section class="section" id="pourquoi" aria-labelledby="pourquoi-title" data-reveal>
+        <p class="section__kicker">Pourquoi</p>
+        <h2 class="section__title" id="pourquoi-title">Pourquoi les problèmes ne remontent pas</h2>
+
+        <ol class="reasons" data-reveal>
+          <li class="reasons__item" style="--i: 0">
+            <h3 class="reasons__title">La crainte d'être mal vu</h3>
+            <p>Signaler un problème, c'est parfois s'exposer&nbsp;: passer pour celui qui se plaint, ou mettre un collègue en difficulté. Beaucoup préfèrent se taire.</p>
+          </li>
+          <li class="reasons__item" style="--i: 1">
+            <h3 class="reasons__title">Le lissage à chaque étage</h3>
+            <p>Chaque niveau résume, reformule et priorise. Un irritant quotidien devient «&nbsp;un point de vigilance&nbsp;», puis disparaît des comptes rendus.</p>
+          </li>
+          <li class="reasons__item" style="--i: 2">
+            <h3 class="reasons__title">«&nbsp;Ce n'est pas mon périmètre&nbsp;»</h3>
+            <p>Un problème qui traverse plusieurs services n'appartient à personne. Chacun suppose qu'un autre l'a déjà fait remonter.</p>
+          </li>
+          <li class="reasons__item" style="--i: 3">
+            <h3 class="reasons__title">Le découragement</h3>
+            <p>Quand un signalement reste sans suite, on ne recommence pas. Le silence s'installe, et il passe pour de la sérénité.</p>
+          </li>
+        </ol>
+
+        <p class="section__conclusion" data-reveal>Personne n'est en faute&nbsp;: c'est la structure qui filtre. Chaque étage fait son travail de synthèse, et c'est justement cette synthèse qui efface les signaux faibles.</p>
+      </section>
+
+      <!-- Lean -->
+      <section class="section" id="lean" aria-labelledby="lean-title" data-reveal>
+        <p class="section__kicker">Le Lean</p>
+        <h2 class="section__title" id="lean-title">Rendre les problèmes visibles</h2>
+        <p class="section__lead">Le Lean, né du système de production de Toyota, part d'un principe simple&nbsp;: un problème que l'on voit est un problème que l'on peut résoudre. On prête à Taiichi Ohno, l'un de ses pères, cette formule&nbsp;: «&nbsp;Ne pas avoir de problème est le plus grand des problèmes.&nbsp;»</p>
+
+        <ul class="principles" data-reveal>
+          <li class="principle" style="--i: 0">
+            <span class="seal seal--square brush" aria-hidden="true">現場</span>
+            <div class="principle__text">
+              <h3 class="principle__title">Genba <span class="principle__meaning">le lieu réel</span></h3>
+              <p>Les problèmes se voient là où le travail se fait. Ceux qui y travaillent les connaissent mieux que personne&nbsp;: c'est là qu'il faut aller les chercher.</p>
+            </div>
+          </li>
+          <li class="principle" style="--i: 1">
+            <span class="seal seal--square brush" aria-hidden="true">行灯</span>
+            <div class="principle__text">
+              <h3 class="principle__title">Andon <span class="principle__meaning">la lanterne</span></h3>
+              <p>Sur une ligne de production, chaque opérateur peut tirer un cordon pour signaler une anomalie et arrêter la ligne. Signaler n'est pas une faute&nbsp;: c'est le geste attendu.</p>
+            </div>
+          </li>
+          <li class="principle" style="--i: 2">
+            <span class="seal seal--square brush" aria-hidden="true">見える化</span>
+            <div class="principle__text">
+              <h3 class="principle__title">Mieruka <span class="principle__meaning">rendre visible</span></h3>
+              <p>Un problème affiché, que tout le monde peut voir, cesse d'être un malaise diffus et devient un sujet de travail.</p>
+            </div>
+          </li>
+          <li class="principle" style="--i: 3">
+            <span class="seal seal--square brush" aria-hidden="true">改善</span>
+            <div class="principle__text">
+              <h3 class="principle__title">Kaizen <span class="principle__meaning">l'amélioration continue</span></h3>
+              <p>Chaque problème résolu est un petit pas en avant. Encore faut-il que les problèmes arrivent jusqu'à ceux qui peuvent agir.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Mondai -->
+      <section class="section" id="mondai" aria-labelledby="mondai-title" data-reveal>
+        <p class="section__kicker">Mondai</p>
+        <h2 class="section__title" id="mondai-title">Un andon pour toute l'entreprise</h2>
+        <p class="section__lead">Mondai donne à chaque salarié un moyen simple de signaler un problème, et à la direction une vue directe sur ce que le terrain vit au quotidien, sans étage intermédiaire.</p>
+
+        <div class="showcase">
+          <ul class="features" data-reveal>
+            <li class="feature" style="--i: 0">
+              <span class="seal seal--square seal--small brush" aria-hidden="true">匿名</span>
+              <div>
+                <h3 class="feature__title">Signaler, en signant ou anonymement</h3>
+                <p>Chaque salarié inscrit publie les problèmes qu'il rencontre. Par défaut, ses collègues voient «&nbsp;Un salarié&nbsp;» à la place de son pseudo.</p>
+              </div>
+            </li>
+            <li class="feature" style="--i: 1">
+              <span class="seal seal--round seal--small brush" aria-hidden="true">賛</span>
+              <div>
+                <h3 class="feature__title">Soutenir</h3>
+                <p>Un problème vous parle&nbsp;? Apposez votre sceau&nbsp;: il monte dans le classement.</p>
+              </div>
+            </li>
+            <li class="feature" style="--i: 2">
+              <span class="seal seal--round seal--ink seal--small brush" aria-hidden="true">否</span>
+              <div>
+                <h3 class="feature__title">Contester</h3>
+                <p>Un problème vous semble exagéré&nbsp;? Dites-le, votre vote reste confidentiel.</p>
+              </div>
+            </li>
+            <li class="feature" style="--i: 3">
+              <span class="seal seal--round seal--small brush" aria-hidden="true">上</span>
+              <div>
+                <h3 class="feature__title">Le Top</h3>
+                <p>Les problèmes sont classés selon les votes&nbsp;: la direction voit d'abord ceux que le terrain partage le plus.</p>
+              </div>
+            </li>
+            <li class="feature" style="--i: 4">
+              <span class="seal seal--round seal--small brush" aria-hidden="true">話</span>
+              <div>
+                <h3 class="feature__title">Discuter</h3>
+                <p>Sous chaque problème, un fil de discussion permet de préciser, de témoigner et de proposer des pistes.</p>
+              </div>
+            </li>
+          </ul>
+
+          <figure class="demo">
+            <div class="mock" aria-hidden="true" data-mock>
+              <div class="mock__bar">
+                <span class="mock__seal brush">問題</span>
+                <span class="mock__brand">Mondai</span>
+              </div>
+              <div class="mock__tabs"><span class="mock__tab mock__tab--current">Top</span><span class="mock__tab">Récents</span></div>
+              <ol class="mock__list" data-mock-list>
+                <li class="mock__row" data-mock-row="a">
+                  <span class="mock__rank brush" data-mock-rank>一</span>
+                  <span class="mock__body">
+                    <span class="mock__title">La salle de réunion du 2e étage est toujours réservée</span>
+                    <span class="mock__meta">Un salarié · 6 commentaires</span>
+                  </span>
+                  <span class="mock__vote">
+                    <span class="mock__score" data-mock-score="17">17</span>
+                    <span class="mock__button brush">賛</span>
+                  </span>
+                </li>
+                <li class="mock__row" data-mock-row="b">
+                  <span class="mock__rank brush" data-mock-rank>二</span>
+                  <span class="mock__body">
+                    <span class="mock__title">Une demande d'achat attend trois signatures</span>
+                    <span class="mock__meta">camille · 3 commentaires</span>
+                  </span>
+                  <span class="mock__vote">
+                    <span class="mock__score" data-mock-score="12">12</span>
+                    <span class="mock__button brush">賛</span>
+                  </span>
+                </li>
+                <li class="mock__row" data-mock-row="c">
+                  <span class="mock__rank brush" data-mock-rank>三</span>
+                  <span class="mock__body">
+                    <span class="mock__title">Le wifi décroche dans l'atelier B</span>
+                    <span class="mock__meta">Un salarié · 2 commentaires</span>
+                  </span>
+                  <span class="mock__vote">
+                    <span class="mock__score" data-mock-score="12" data-mock-voted-score="13">12</span>
+                    <span class="mock__button brush" data-mock-vote>賛</span>
+                  </span>
+                </li>
+              </ol>
+              <span class="mock__cursor" data-mock-cursor></span>
+              <p class="mock__toast" data-mock-toast><span class="mock__toast-seal brush">受理</span>Problème publié</p>
+            </div>
+            <figcaption class="demo__caption">Illustration au contenu fictif&nbsp;: un salarié soutient le problème «&nbsp;Le wifi décroche dans l'atelier B&nbsp;», qui passe de la troisième à la deuxième place du Top. Puis un nouveau problème est publié et reçoit le tampon de confirmation.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Open source -->
+      <section class="section" id="open-source" aria-labelledby="open-source-title" data-reveal>
+        <p class="section__kicker">Chez vous</p>
+        <h2 class="section__title" id="open-source-title">Sur votre serveur, avec vos données</h2>
+        <p class="section__lead">Le code source de Mondai est disponible sur GitHub. Vous l'installez sur un serveur de votre entreprise&nbsp;: vous gardez la main sur l'outil comme sur ses données.</p>
+
+        <ul class="assets" data-reveal>
+          <li class="asset" style="--i: 0">
+            <span class="asset__number">01</span>
+            <h3 class="asset__title">Vos données restent chez vous</h3>
+            <p>Signalements, votes et discussions sont stockés sur votre serveur. Les pages ne chargent aucune ressource externe et ne contiennent aucun traceur.</p>
+          </li>
+          <li class="asset" style="--i: 1">
+            <span class="asset__number">02</span>
+            <h3 class="asset__title">Un seul serveur suffit</h3>
+            <p>Une image Docker et une base SQLite, déployées par SSH avec Kamal. Pas de cluster, pas de serveur de base de données à administrer.</p>
+          </li>
+          <li class="asset" style="--i: 2">
+            <span class="asset__number">03</span>
+            <h3 class="asset__title">Réservé à vos salariés</h3>
+            <p>L'administrateur peut limiter l'inscription aux adresses e-mail des domaines de votre entreprise.</p>
+          </li>
+        </ul>
+
+        <div class="cta" data-reveal>
+          <a class="button button--seal button--large" href="https://github.com/saumon/mondai">Voir le code sur GitHub</a>
+          <p class="cta__text">Le README décrit l'installation et le déploiement.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__brand"><span class="brush" aria-hidden="true">問題</span> Mondai</p>
+      <p><a class="footer__link" href="https://github.com/saumon/mondai">Code source sur GitHub</a></p>
+      <p class="footer__fonts">Polices Zen Kaku Gothic New, Reggae One et Yuji Syuku, sous licence SIL Open Font License 1.1.</p>
+    </footer>
+  </body>
+</html>

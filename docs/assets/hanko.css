@@ -1,0 +1,199 @@
+/* Copie de app/assets/stylesheets/base.css (tokens, polices, animations Hanko).
+   Seules les URL des polices diffèrent. Toute modification de base.css doit être
+   reportée ici à la main : la landing n'est pas servie par Rails. */
+/* Hanko design tokens. Every other stylesheet uses these variables only. */
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/zen-kaku-gothic-new-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/zen-kaku-gothic-new-bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 900;
+  font-display: swap;
+  src: url("fonts/zen-kaku-gothic-new-black.woff2") format("woff2");
+}
+
+/* The name "Mondai" and the page titles. */
+@font-face {
+  font-family: "Reggae One";
+  font-display: swap;
+  src: url("fonts/reggae-one-latin.woff2") format("woff2");
+}
+
+/* Only the decorative ideograms listed in docs/assets/fonts/README.md. */
+@font-face {
+  font-family: "Yuji Syuku";
+  font-display: swap;
+  src: url("fonts/yuji-syuku-landing.woff2") format("woff2");
+}
+
+:root {
+  --paper: #ffffff;
+  --ink: #1f1d1a;
+  --ink-muted: #6b6760;
+  --seal: #d7261e;
+  --seal-text: #b81f18;
+  --seal-pale: #fbe7e4;
+  --seal-soft: #e8a39d;
+  --rule: #eae6df;
+  --rule-strong: #d9d4cb;
+  --stamp-ring: #c9c3b8;
+  --float: #f6d3cf;
+
+  --font-text: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --font-brush: "Yuji Syuku", "Hiragino Mincho ProN", serif;
+  --font-brand: "Reggae One", var(--font-text);
+
+  --radius: 0.5rem;
+  --radius-pill: 999px;
+  --tap: 2.75rem;
+  --tabbar-height: 4.75rem;
+  --shadow-float: 0 0.75rem 2rem rgb(31 29 26 / 14%);
+
+  --ease-stamp: cubic-bezier(0.2, 1.6, 0.4, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-brush: cubic-bezier(0.7, 0, 0.2, 1);
+  --duration-stamp: 0.45s;
+  --duration-ink: 0.7s;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--ink);
+}
+
+a:hover {
+  color: var(--seal-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--seal);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.brush {
+  font-family: var(--font-brush);
+  font-weight: 400;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Shared animations. */
+@keyframes stamp-in {
+  from { transform: scale(2.6) rotate(-20deg); opacity: 0.3; }
+  60% { opacity: 1; }
+  to { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+
+@keyframes stamp-hit {
+  from { transform: scale(1.9) rotate(-24deg); opacity: 0.3; }
+  to { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+/* Inking animations never start fully transparent: the content stays
+   readable, and usable, while it appears. */
+@keyframes ink-in {
+  from { opacity: 0.25; filter: blur(4px); transform: translateY(0.5rem); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes char-in {
+  from { opacity: 0.2; filter: blur(4px); transform: translateY(0.35em) scale(1.5); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes brush-down {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes draw-stroke {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ring-out {
+  from { transform: scale(0.7); opacity: 0.8; }
+  to { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes spark {
+  from { transform: translate(0, 0) scale(1.4); }
+  to { transform: translate(var(--dx), var(--dy)) scale(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes flash-row {
+  from { background-color: var(--seal-pale); }
+  to { background-color: transparent; }
+}
+
+@keyframes bump {
+  from { transform: scale(1.7) rotate(-10deg); }
+  to { transform: none; }
+}
+
+@keyframes rise-in {
+  0% { transform: translateY(2rem); opacity: 0.3; }
+  60% { transform: translateY(-0.25rem); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(0.375rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Users who ask their system for less motion get the final state at once. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

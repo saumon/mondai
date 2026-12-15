@@ -2,6 +2,8 @@
 
 Application web Ruby on Rails, en français, de remontée de problèmes en entreprise : les salariés inscrits signalent des problèmes, en signant ou anonymement, et votent pour ou contre ceux de leurs collègues afin de faire ressortir les plus partagés. Chaque problème a un fil de discussion où les salariés commentent et se répondent, en signant de leur pseudo. Le premier compte inscrit est administrateur : il accède à une zone d'administration qui liste les utilisateurs et permet de restreindre l'inscription à certains noms de domaine d'e-mail. Le comportement détaillé est décrit dans `openspec/specs/`.
 
+Présentation du projet : [https://saumon.github.io/mondai/](https://saumon.github.io/mondai/)
+
 ## Pile technique
 
 - Ruby 3.4.13 (voir `.ruby-version`), Rails 8.1.4.1
@@ -86,3 +88,15 @@ docker build -t mondai .
 docker run --rm -e RAILS_MASTER_KEY=$(cat config/master.key) -p 8080:80 mondai
 # http://localhost:8080/up doit répondre 200
 ```
+
+## Landing page
+
+`docs/` contient la page de présentation publique de Mondai, publiée par GitHub Pages à l'adresse [https://saumon.github.io/mondai/](https://saumon.github.io/mondai/) (source « Deploy from a branch », branche `dev`, dossier `/docs`). C'est un site statique sans build : `index.html`, les styles et le script de `docs/assets/`, et les polices de `docs/assets/fonts/`, dont le README liste les idéogrammes du sous-ensemble et explique sa régénération. `docs/.nojekyll` demande à GitHub Pages de servir les fichiers tels quels.
+
+Pour la voir en local, ouvrez `docs/index.html` dans un navigateur, ou servez le dossier :
+
+```sh
+python3 -m http.server 8000 -d docs   # http://localhost:8000
+```
+
+La page reprend l'identité Hanko de l'application sans passer par Rails : `docs/assets/hanko.css` est une copie de `app/assets/stylesheets/base.css`, et `docs/assets/landing.css` recopie les composants de `layout.css` et `home.css` qu'elle utilise. Toute modification de ces fichiers doit être reportée à la main dans `docs/`.
