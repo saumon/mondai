@@ -74,7 +74,7 @@ Le README suit ce plan :
 | un point de déploiement générique (migration au démarrage, volume, secret, contrôle de santé) | *Déploiement* |
 | un détail de l'instance de l'auteur (serveur, reverse proxy, registre, domaine, `/saumon-deploy`) | `docs/deployment.md`, jamais le README |
 | un changement dans la méthode de travail (OpenSpec, cycle d'un change) | *Construit avec l'IA* |
-| un changement de la page de présentation (`docs/`) | *Landing page* |
+| un changement de la page de présentation (`docs/`) | *Landing page* ; reporter la modification dans l'autre langue (`docs/index.html` en français, `docs/en/index.html` en anglais, mêmes sections dans le même ordre), et régénérer l'image de partage de la langue concernée si son texte change |
 | un changement de licence ou de contact commercial | *Licence*, le badge de licence et la landing (`docs/index.html`) en cohérence avec `LICENSE` |
 | un sujet sans section existante | proposer une nouvelle section (et son lien dans l'en-tête si besoin), sans l'écrire avant l'accord de l'utilisateur |
 

@@ -140,7 +140,9 @@ L'instance de l'auteur (TLS terminé par un reverse proxy, registre local) est d
 
 `docs/` contient la page de présentation publique de Mondai, publiée par GitHub Pages à l'adresse [https://saumon.github.io/mondai/](https://saumon.github.io/mondai/) (source « Deploy from a branch », branche `dev`, dossier `/docs`). C'est un site statique sans build : `index.html`, les styles et le script de `docs/assets/`, et les polices de `docs/assets/fonts/`, dont le README liste les idéogrammes du sous-ensemble et explique sa régénération. `docs/.nojekyll` demande à GitHub Pages de servir les fichiers tels quels.
 
-Pour la voir en local, ouvrez `docs/index.html` dans un navigateur, ou servez le dossier :
+La page existe en deux langues : le français à la racine (`docs/index.html`) et l'anglais sous `/en/` (`docs/en/index.html`, [https://saumon.github.io/mondai/en/](https://saumon.github.io/mondai/en/)). Les deux pages partagent `docs/assets/`, se désignent l'une l'autre par des balises `hreflang`, et affichent dans l'en-tête un sélecteur **FR | EN** qui garde la section en cours. Elles doivent présenter le même contenu dans le même ordre, avec les mêmes identifiants de sections : toute modification de l'une doit être reportée dans l'autre. La page anglaise précise que l'interface de l'application n'existe qu'en français.
+
+Pour la voir en local, ouvrez `docs/index.html` dans un navigateur, ou servez le dossier, ce qui est nécessaire pour tester le sélecteur de langue (en ouverture directe, ses liens affichent le contenu d'un dossier au lieu de la page) :
 
 ```sh
 python3 -m http.server 8000 -d docs   # http://localhost:8000
@@ -150,13 +152,15 @@ La page reprend l'identité Hanko de l'application sans passer par Rails : `docs
 
 ### Aperçu de partage
 
-Les balises Open Graph et Twitter Card du `<head>` de `docs/index.html` fournissent l'aperçu affiché quand le lien est partagé (Teams, WhatsApp, LinkedIn, Slack…). Leur image, `docs/og.png` (PNG de 1 200 × 630 px), est la capture de `script/og-image.html`, une page hors du site publié qui utilise les styles et les polices de la landing. Après avoir modifié cette page, régénérez l'image avec Chrome ou Chromium (adaptez le nom du binaire) :
+Les balises Open Graph et Twitter Card du `<head>` de chaque page fournissent l'aperçu affiché quand le lien est partagé (Teams, WhatsApp, LinkedIn, Slack…). Chaque langue a son image (PNG de 1 200 × 630 px) : `docs/og.png` pour le français et `docs/og-en.png` pour l'anglais. Ce sont les captures de `script/og-image.html` et `script/og-image-en.html`, deux pages hors du site publié qui utilisent les styles et les polices de la landing. Après avoir modifié l'une d'elles, régénérez son image avec Chrome ou Chromium (adaptez le nom du binaire) :
 
 ```sh
 chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
   --window-size=1200,630 --virtual-time-budget=5000 \
   --screenshot=docs/og.png "file://$PWD/script/og-image.html"
 ```
+
+Pour l'image anglaise, remplacez `docs/og.png` par `docs/og-en.png` et `script/og-image.html` par `script/og-image-en.html`.
 
 Les plateformes gardent l'aperçu d'une URL en cache plusieurs jours. Pour LinkedIn, [Post Inspector](https://www.linkedin.com/post-inspector/) force une nouvelle lecture ; ailleurs, partagez temporairement l'URL avec un paramètre (`?v=2`).
 

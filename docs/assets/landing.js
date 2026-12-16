@@ -250,5 +250,44 @@ function playMock() {
   }).observe(element)
 }
 
+// ---------- Language switch ----------
+
+// The masthead scrolls away with the page: once it is off screen, the switch
+// floats in the top corner so the language can change from any section.
+// Without this script, the switch stays in the masthead.
+function floatLanguageSwitch() {
+  const masthead = document.querySelector(".masthead")
+  const languageSwitch = document.querySelector(".lang-switch")
+  if (!masthead || !languageSwitch || !canObserve) return
+
+  new IntersectionObserver(([entry]) => {
+    languageSwitch.classList.toggle("is-floating", !entry.isIntersecting)
+  }).observe(masthead)
+}
+
+// Both languages share their section ids: switching language opens the other
+// page on the section being read. Without this script, the link opens the top
+// of the other page.
+function keepSectionOnLanguageSwitch() {
+  const sections = [...document.querySelectorAll("main section[id]")]
+
+  // The section whose top has passed the upper third of the screen.
+  const currentSection = () => {
+    const line = window.innerHeight / 3
+    return sections.filter((section) => section.getBoundingClientRect().top <= line).pop()
+  }
+
+  document.querySelectorAll("[data-lang-switch]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const section = currentSection()
+      const url = new URL(link.href)
+      url.hash = section ? section.id : ""
+      link.href = url.href
+    })
+  })
+}
+
 revealSections()
 playMock()
+floatLanguageSwitch()
+keepSectionOnLanguageSwitch()

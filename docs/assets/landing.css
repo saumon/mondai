@@ -68,6 +68,58 @@ html {
   }
 }
 
+/* Language switch: no animation, so it is usable as soon as the page shows.
+   Its auto margin keeps it next to the GitHub button on wide screens; on a
+   narrow screen it stays beside the logo and the button wraps below. */
+.lang-switch {
+  display: inline-flex;
+  gap: 0.125rem;
+  margin-inline-start: auto;
+  padding: 0.1875rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+
+  /* Set by landing.js once the masthead has scrolled off screen. */
+  &.is-floating {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 50;
+    background: var(--paper);
+    box-shadow: 0 0.25rem 1rem rgb(31 29 26 / 0.12);
+  }
+}
+
+.lang-switch__link {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--tap);
+  min-block-size: var(--tap);
+  padding: 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+
+  &:hover {
+    color: var(--seal-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  &[aria-current] {
+    color: var(--paper);
+    background: var(--seal);
+
+    &:hover {
+      color: var(--paper);
+      text-decoration: none;
+    }
+  }
+}
+
 /* Buttons */
 .button {
   display: inline-flex;
